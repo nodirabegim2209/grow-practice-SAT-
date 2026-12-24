@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GROW PRACTICE SAT</title>
+<style>
+:root{--bg:#080d18;--panel:#101a2d;--panel2:#14213a;--line:#263653;--text:#f4f7ff;--muted:#9eacc4;--blue:#5b8cff;--cyan:#67d8e8;--green:#55d6a0;--red:#ff7888}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 80% 0%,#142849 0,transparent 35%),var(--bg);color:var(--text);font:15px/1.6 Inter,Segoe UI,Arial,sans-serif}
+.wrap{max-width:1120px;margin:auto;padding:24px}.top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 0 26px}.brand{font-weight:850;letter-spacing:1.5px;font-size:19px}.brand span{color:var(--cyan)}.tag{color:var(--muted);font-size:12px;border:1px solid var(--line);padding:6px 10px;border-radius:99px}
+.hero{padding:34px;border:1px solid var(--line);border-radius:24px;background:linear-gradient(120deg,rgba(30,55,94,.9),rgba(15,25,44,.96));display:grid;grid-template-columns:1.5fr .8fr;gap:24px;align-items:center}
+.eyebrow{color:var(--cyan);font-size:12px;font-weight:800;letter-spacing:2px;text-transform:uppercase}.hero h1{font-size:clamp(32px,5vw,54px);line-height:1.08;margin:12px 0}.hero p{color:#c0cce0;max-width:600px}.hero-stat{border:1px solid #385078;background:#0b1425aa;border-radius:18px;padding:20px}.hero-stat strong{font-size:36px;display:block}.hero-stat small{color:var(--muted)}
+nav{display:flex;gap:8px;flex-wrap:wrap;margin:24px 0}.tab,button{border:1px solid var(--line);background:#111c30;color:var(--text);padding:10px 15px;border-radius:11px;cursor:pointer;font-weight:650}.tab.active,button.primary{background:var(--blue);border-color:var(--blue);color:white}.tab:hover,button:hover{filter:brightness(1.15)}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:18px 0}.tile,.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px}.tile small{color:var(--muted)}.tile b{display:block;font-size:21px;margin-top:5px}
+.section-head{display:flex;justify-content:space-between;align-items:end;gap:12px;margin:28px 0 14px}.section-head h2{margin:0;font-size:23px}.muted{color:var(--muted)}
+.content{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(230px,.7fr);gap:16px}.question{font-size:19px;line-height:1.55;margin:14px 0 20px}.choices{display:grid;gap:9px}.choice{width:100%;text-align:left;background:#0c1526;border:1px solid var(--line);padding:13px 15px;border-radius:12px}.choice.selected{border-color:var(--blue);background:#172b4d}.choice.correct{border-color:var(--green)}.choice.wrong{border-color:var(--red)}
+.feedback{margin-top:15px;padding:14px;border-radius:12px;background:#0b1526;border:1px solid var(--line)}.feedback.good{border-color:var(--green)}.feedback.bad{border-color:var(--red)}
+.pill{font-size:11px;color:var(--cyan);border:1px solid #31506d;padding:4px 8px;border-radius:99px}.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:18px}.side h3{margin-top:0}.side p{color:var(--muted);font-size:13px}.progress{height:7px;background:#263653;border-radius:99px;overflow:hidden;margin:10px 0}.progress span{display:block;height:100%;background:var(--cyan);width:0}
+.hidden{display:none!important}.list{display:grid;gap:10px}.testrow{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px;background:#0c1526;border:1px solid var(--line);border-radius:12px}.testrow small{display:block;color:var(--muted)}
+footer{border-top:1px solid var(--line);margin-top:40px;padding:20px 0;color:var(--muted);font-size:12px}
+@media(max-width:760px){.hero,.content{grid-template-columns:1fr}.grid{grid-template-columns:repeat(2,1fr)}.wrap{padding:16px}.hero{padding:23px}.top{align-items:flex-start;flex-direction:column}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top"><div class="brand">GROW <span>PRACTICE SAT</span></div><div class="tag">FREE SAT MATH PRACTICE</div></header>
+<section class="hero">
+ <div><div class="eyebrow">Your practice space</div><h1>Build your SAT Math<br><span style="color:var(--cyan)">confidence.</span></h1><p>Practice smarter with topic-based questions, mini tests, mock practice and clear step-by-step explanations.</p><button class="primary" onclick="showTab('practice')">Start practicing →</button></div>
+ <div class="hero-stat"><small>YOUR LEARNING JOURNEY</small><strong>One step<br>at a time.</strong><small>Learn • Practice • Improve</small></div>
+</section>
+<nav>
+ <button class="tab active" data-tab="home" onclick="showTab('home')">Overview</button>
+ <button class="tab" data-tab="practice" onclick="showTab('practice')">Practice questions</button>
+ <button class="tab" data-tab="mini" onclick="showTab('mini')">Mini tests</button>
+ <button class="tab" data-tab="mock" onclick="showTab('mock')">Mock tests</button>
+ <button class="tab" data-tab="explain" onclick="showTab('explain')">Explanations</button>
+</nav>
+<section id="home">
+ <div class="grid">
+  <div class="tile"><small>Question bank</small><b id="qcount">8</b></div>
+  <div class="tile"><small>Topics</small><b>4</b></div>
+  <div class="tile"><small>Practice modes</small><b>3</b></div>
+  <div class="tile"><small>Your score</small><b id="homescore">—</b></div>
+ </div>
+ <div class="section-head"><h2>Choose your next step</h2><span class="muted">Start with a topic</span></div>
+ <div class="list">
+  <div class="testrow"><div><b>Algebra</b><small>Linear equations, expressions and systems</small></div><button onclick="setTopic('Algebra');showTab('practice')">Practice</button></div>
+  <div class="testrow"><div><b>Advanced Math</b><small>Quadratics, functions and nonlinear equations</small></div><button onclick="setTopic('Advanced Math');showTab('practice')">Practice</button></div>
+  <div class="testrow"><div><b>Problem-Solving & Data Analysis</b><small>Ratios, percentages and probability</small></div><button onclick="setTopic('Problem-Solving & Data Analysis');showTab('practice')">Practice</button></div>
+  <div class="testrow"><div><b>Geometry & Trigonometry</b><small>Angles, triangles and area</small></div><button onclick="setTopic('Geometry & Trigonometry');showTab('practice')">Practice</button></div>
+ </div>
+</section>
+<section id="practice" class="hidden">
+ <div class="section-head"><h2>Practice questions</h2><span class="pill">Instant feedback</span></div>
+ <div class="content"><div class="card">
+  <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap"><span class="pill" id="topic">Algebra</span><span class="muted" id="qnumber">Question 1 of 8</span></div>
+  <div class="question" id="question"></div><div class="choices" id="choices"></div><div id="feedback"></div>
+  <div class="actions"><button onclick="previousQ()">← Previous</button><button class="primary" onclick="nextQ()">Next question →</button></div>
+ </div><aside class="card side"><h3>Practice progress</h3><b id="progressText">0 / 8 answered</b><div class="progress"><span id="progressBar"></span></div><p>Choose an answer to see whether it is correct. Read the explanation to understand the method.</p><button onclick="resetPractice()">Reset practice</button></aside></div>
+</section>
+<section id="mini" class="hidden">
+ <div class="section-head"><h2>Mini tests</h2><span class="pill">5 questions</span></div>
+ <div class="card"><p class="muted">A short mixed-topic quiz. Your result appears when you finish.</p><div id="miniArea"><button class="primary" onclick="startQuiz('mini')">Start mini test</button></div></div>
+</section>
+<section id="mock" class="hidden">
+ <div class="section-head"><h2>Mock tests</h2><span class="pill">Practice mode</span></div>
+ <div class="card"><h3>SAT Math practice set</h3><p class="muted">This starter version includes 8 original practice questions. It is not an official College Board test and does not reproduce official exam content.</p><div class="testrow"><div><b>Starter mock test</b><small>8 questions • mixed topics • untimed</small></div><button class="primary" onclick="startQuiz('mock')">Begin mock test</button></div><div id="mockArea"></div></div>
+</section>
+<section id="explain" class="hidden">
+ <div class="section-head"><h2>Answer explanations</h2><span class="pill">Learn the method</span></div>
+ <div class="list" id="explainList"></div>
+</section>
+<footer>© 2026 GROW PRACTICE SAT • Independent learning project • Not affiliated with College Board.</footer>
+</div>
+<script>
+const questions=[
+{topic:"Algebra",q:"If 3x + 7 = 25, what is the value of x?",a:["4","6","8","10"],c:1,e:"Subtract 7 from both sides: 3x = 18. Then divide by 3: x = 6."},
+{topic:"Algebra",q:"If x/3 + x/4 = 7, what is the value of x?",a:["9","10","12","14"],c:2,e:"The least common denominator is 12. Multiply the equation by 12: 4x + 3x = 84. Thus 7x = 84, so x = 12."},
+{topic:"Advanced Math",q:"Which expression is equivalent to (x + 5)(x − 5)?",a:["x² + 25","x² − 10x + 25","x² − 25","x² + 10x + 25"],c:2,e:"This is a difference of squares: (a + b)(a − b) = a² − b². Therefore, x² − 25."},
+{topic:"Advanced Math",q:"The function f(x) = x² − 4x + 3. What is f(2)?",a:["−1","0","1","3"],c:0,e:"Substitute x = 2: f(2) = 2² − 4(2) + 3 = 4 − 8 + 3 = −1."},
+{topic:"Problem-Solving & Data Analysis",q:"A price increases from $50 to $60. What is the percent increase?",a:["10%","15%","20%","25%"],c:2,e:"Change = 60 − 50 = 10. Divide by the original value: 10/50 = 0.20 = 20%."},
+{topic:"Problem-Solving & Data Analysis",q:"A bag contains 4 red, 6 blue and 10 green marbles. What is the probability of selecting a red marble?",a:["1/5","1/4","2/5","1/2"],c:0,e:"There are 4 + 6 + 10 = 20 marbles. The probability of red is 4/20 = 1/5."},
+{topic:"Geometry & Trigonometry",q:"A triangle has a base of 15 and an area of 60. What is its height?",a:["6","8","10","12"],c:1,e:"Use A = ½bh. Substitute: 60 = ½ × 15 × h. Then 60 = 7.5h, so h = 8."},
+{topic:"Geometry & Trigonometry",q:"A right triangle has a hypotenuse of 25 and one leg of 20. What is the other leg?",a:["5","10","15","20"],c:2,e:"Use the Pythagorean theorem: a² + b² = c². The missing leg squared is 25² − 20² = 625 − 400 = 225. Its length is 15."}
+];
+let index=0,answers={},quizType="",quizIndex=0,quizAnswers=[];
+function showTab(id){document.querySelectorAll("section[id]").forEach(s=>s.classList.add("hidden"));document.getElementById(id).classList.remove("hidden");document.querySelectorAll(".tab").forEach(b=>b.classList.toggle("active",b.dataset.tab===id));if(id==="practice")renderQ();if(id==="explain")renderExplanations();}
+function setTopic(t){index=questions.findIndex(q=>q.topic===t);if(index<0)index=0;renderQ();}
+function renderQ(){let q=questions[index];document.getElementById("topic").textContent=q.topic;document.getElementById("qnumber").textContent=`Question ${index+1} of ${questions.length}`;document.getElementById("question").textContent=q.q;document.getElementById("choices").innerHTML="";q.a.forEach((v,i)=>{let b=document.createElement("button");b.className="choice";b.textContent=String.fromCharCode(65+i)+".  "+v;if(answers[index]===i)b.classList.add("selected");if(answers[index]!==undefined&&i===q.c)b.classList.add("correct");if(answers[index]===i&&i!==q.c)b.classList.add("wrong");b.onclick=()=>{answers[index]=i;renderQ()};document.getElementById("choices").appendChild(b)});let f=document.getElementById("feedback");if(answers[index]!==undefined){let good=answers[index]===q.c;f.innerHTML=`<div class="feedback ${good?"good":"bad"}"><b>${good?"Correct!":"Not quite — correct answer: "+String.fromCharCode(65+q.c)+"."}</b><p>${q.e}</p></div>`}else f.innerHTML="";let n=Object.keys(answers).length;document.getElementById("progressText").textContent=`${n} / ${questions.length} answered`;document.getElementById("progressBar").style.width=(n/questions.length*100)+"%";document.getElementById("homescore").textContent=n?`${Object.keys(answers).filter(k=>answers[k]===questions[k].c).length}/${n}`:"—";}
+function nextQ(){index=(index+1)%questions.length;renderQ()}function previousQ(){index=(index-1+questions.length)%questions.length;renderQ()}function resetPractice(){answers={};index=0;renderQ()}
+function renderExplanations(){document.getElementById("explainList").innerHTML=questions.map((q,i)=>`<div class="card"><span class="pill">${q.topic}</span><h3>${i+1}. ${q.q}</h3><p><b>Answer: ${String.fromCharCode(65+q.c)}. ${q.a[q.c]}</b></p><p class="muted">${q.e}</p></div>`).join("")}
+function startQuiz(type){quizType=type;quizIndex=0;quizAnswers=[];drawQuiz()}
+function drawQuiz(){let ids=quizType==="mini"?[0,2,4,6,7]:[0,1,2,3,4,5,6,7];let q=questions[ids[quizIndex]];let area=document.getElementById(quizType==="mini"?"miniArea":"mockArea");if(quizIndex>=ids.length){let score=quizAnswers.filter((a,i)=>a===questions[ids[i]].c).length;area.innerHTML=`<h3>Test complete</h3><p style="font-size:28px;font-weight:800">${score} / ${ids.length}</p><p class="muted">Review the explanations section to learn from each question.</p><button class="primary" onclick="startQuiz('${quizType}')">Try again</button>`;return}area.innerHTML=`<div class="section-head"><b>Question ${quizIndex+1} of ${ids.length}</b><span class="muted">${q.topic}</span></div><div class="question">${q.q}</div><div class="choices">${q.a.map((a,i)=>`<button class="choice" onclick="submitQuiz(${i})">${String.fromCharCode(65+i)}. ${a}</button>`).join("")}</div>`}
+function submitQuiz(i){quizAnswers[quizIndex]=i;quizIndex++;drawQuiz()}
+document.getElementById("qcount").textContent=questions.length;renderQ();
+</script>
+</body></html>
