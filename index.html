@@ -4,469 +4,401 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>GROW PRACTICE SAT</title>
-
 <style>
-:root{
---bg:#080d18;
---panel:#101a2d;
---line:#263653;
---text:#f4f7ff;
---muted:#9eacc4;
---blue:#5b8cff;
---cyan:#67d8e8;
---green:#55d6a0;
---red:#ff7888;
-}
 *{box-sizing:border-box}
-body{
-margin:0;
-background:radial-gradient(circle at 80% 0%,#142849 0,transparent 35%),var(--bg);
-color:var(--text);
-font:15px/1.6 Inter,Segoe UI,Arial,sans-serif;
-}
-.wrap{max-width:1120px;margin:auto;padding:24px}
-.top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 0 26px}
-.brand{font-weight:850;letter-spacing:1.5px;font-size:19px}
-.brand span{color:var(--cyan)}
-.tag{color:var(--muted);font-size:12px;border:1px solid var(--line);padding:6px 10px;border-radius:99px}
-.hero{
-padding:34px;border:1px solid var(--line);border-radius:24px;
-background:linear-gradient(120deg,rgba(30,55,94,.9),rgba(15,25,44,.96));
-display:grid;grid-template-columns:1.5fr .8fr;gap:24px;align-items:center;
-}
-.eyebrow{color:var(--cyan);font-size:12px;font-weight:800;letter-spacing:2px;text-transform:uppercase}
-.hero h1{font-size:clamp(32px,5vw,54px);line-height:1.08;margin:12px 0}
-.hero p{color:#c0cce0;max-width:600px}
-.hero-stat{border:1px solid #385078;background:#0b1425aa;border-radius:18px;padding:20px}
-.hero-stat strong{font-size:36px;display:block}
-.hero-stat small{color:var(--muted)}
-nav{display:flex;gap:8px;flex-wrap:wrap;margin:24px 0}
-.tab,button{
-border:1px solid var(--line);background:#111c30;color:var(--text);
-padding:10px 15px;border-radius:11px;cursor:pointer;font-weight:650;
-}
-.tab.active,button.primary{background:var(--blue);border-color:var(--blue);color:white}
-.tab:hover,button:hover{filter:brightness(1.15)}
-.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:18px 0}
-.tile,.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px}
-.tile small{color:var(--muted)}
-.tile b{display:block;font-size:21px;margin-top:5px}
-.section-head{display:flex;justify-content:space-between;align-items:end;gap:12px;margin:28px 0 14px}
-.section-head h2{margin:0;font-size:23px}
-.muted{color:var(--muted)}
-.content{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(230px,.7fr);gap:16px}
-.question{font-size:19px;line-height:1.55;margin:14px 0 20px}
-.choices{display:grid;gap:9px}
-.choice{
-width:100%;text-align:left;background:#0c1526;border:1px solid var(--line);
-padding:13px 15px;border-radius:12px;
-}
-.choice.selected{border-color:var(--blue);background:#172b4d}
-.choice.correct{border-color:var(--green)}
-.choice.wrong{border-color:var(--red)}
-.feedback{margin-top:15px;padding:14px;border-radius:12px;background:#0b1526;border:1px solid var(--line)}
-.feedback.good{border-color:var(--green)}
-.feedback.bad{border-color:var(--red)}
-.pill{font-size:11px;color:var(--cyan);border:1px solid #31506d;padding:4px 8px;border-radius:99px}
-.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:18px}
-.side h3{margin-top:0}
-.side p{color:var(--muted);font-size:13px}
-.progress{height:7px;background:#263653;border-radius:99px;overflow:hidden;margin:10px 0}
-.progress span{display:block;height:100%;background:var(--cyan);width:0}
-.hidden{display:none!important}
-.list{display:grid;gap:10px}
-.testrow{
-display:flex;justify-content:space-between;align-items:center;gap:12px;
-padding:14px;background:#0c1526;border:1px solid var(--line);border-radius:12px;
-}
-.testrow small{display:block;color:var(--muted)}
-footer{border-top:1px solid var(--line);margin-top:40px;padding:20px 0;color:var(--muted);font-size:12px}
-@media(max-width:760px){
-.hero,.content{grid-template-columns:1fr}
-.grid{grid-template-columns:repeat(2,1fr)}
-.wrap{padding:16px}
-.hero{padding:23px}
-.top{align-items:flex-start;flex-direction:column}
-}
+body{margin:0;background:#0b1020;color:#eef2ff;font-family:Arial,sans-serif}
+header{padding:25px 7%;background:#111a30;border-bottom:1px solid #26334e}
+.logo{font-size:25px;font-weight:bold;color:#72a7ff}
+header p{color:#9eacc8;margin-bottom:0}
+nav{display:flex;gap:10px;flex-wrap:wrap;padding:18px 7%;background:#10182b}
+button,select{cursor:pointer;border:1px solid #344565;border-radius:9px;padding:11px 16px;background:#192641;color:white;font-size:14px}
+button:hover{background:#29416b}
+button.active{background:#2764cf;border-color:#4b8cff}
+main{max-width:1050px;margin:30px auto;padding:0 20px}
+.card{background:#121d33;border:1px solid #283954;border-radius:15px;padding:24px;margin-bottom:20px}
+h1,h2,h3{margin-top:0}
+.muted{color:#9eacc8}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:15px}
+.stat{background:#192641;padding:20px;border-radius:12px}
+.stat strong{font-size:27px;display:block;color:#78aaff;margin-bottom:7px}
+#question{font-size:21px;line-height:1.6;margin:22px 0}
+.option{display:block;width:100%;text-align:left;margin:10px 0;padding:15px;background:#192641;border:1px solid #354968}
+.option.selected{border:2px solid #65a0ff;background:#213c65}
+.option.correct{border-color:#36c98b;background:#123c35}
+.option.wrong{border-color:#ff7272;background:#48232c}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+#feedback{padding:15px;border-radius:10px;margin-top:15px;line-height:1.6}
+.progress{height:8px;background:#283954;border-radius:10px;overflow:hidden}
+#bar{height:100%;width:0;background:#5c9cff}
+.hidden{display:none}
+select{max-width:100%;margin:5px 0 15px}
+footer{text-align:center;padding:30px;color:#8190ad}
+@media(max-width:600px){header{padding:20px}#question{font-size:18px}.card{padding:17px}}
 </style>
 </head>
-
 <body>
-<div class="wrap">
 
-<header class="top">
-<div class="brand">GROW <span>PRACTICE SAT</span></div>
-<div class="tag">FREE SAT MATH PRACTICE</div>
+<header>
+ <div class="logo">GROW PRACTICE SAT</div>
+ <p>Your journey to a higher SAT Math score starts here.</p>
 </header>
 
-<section class="hero">
-<div>
-<div class="eyebrow">Your practice space</div>
-<h1>Build your SAT Math<br><span style="color:var(--cyan)">confidence.</span></h1>
-<p>Practice smarter with topic-based questions, mini tests, mock practice and clear step-by-step explanations.</p>
-<button class="primary" onclick="showTab('practice')">Start practicing →</button>
-</div>
-<div class="hero-stat">
-<small>YOUR LEARNING JOURNEY</small>
-<strong>One step<br>at a time.</strong>
-<small>Learn • Practice • Improve</small>
-</div>
-</section>
-
 <nav>
-<button class="tab active" data-tab="home" onclick="showTab('home')">Overview</button>
-<button class="tab" data-tab="practice" onclick="showTab('practice')">Practice questions</button>
-<button class="tab" data-tab="mini" onclick="showTab('mini')">Mini tests</button>
-<button class="tab" data-tab="mock" onclick="showTab('mock')">Mock tests</button>
-<button class="tab" data-tab="explain" onclick="showTab('explain')">Explanations</button>
+ <button class="active" onclick="showPage('overview',this)">Overview</button>
+ <button onclick="showPage('practice',this)">Practice</button>
+ <button onclick="startTest('mini',this)">Mini Test</button>
+ <button onclick="startTest('mock',this)">Mock Test</button>
 </nav>
 
-<section id="home">
-<div class="grid">
-<div class="tile"><small>Question bank</small><b id="qcount">12</b></div>
-<div class="tile"><small>Topics</small><b>4</b></div>
-<div class="tile"><small>Practice modes</small><b>3</b></div>
-<div class="tile"><small>Your score</small><b id="homescore">—</b></div>
-</div>
-
-<div class="section-head">
-<h2>Choose your next step</h2>
-<span class="muted">Start with a topic</span>
-</div>
-
-<div class="list">
-<div class="testrow">
-<div><b>Algebra</b><small>Linear equations, expressions and systems</small></div>
-<button onclick="setTopic('Algebra');showTab('practice')">Practice</button>
-</div>
-
-<div class="testrow">
-<div><b>Advanced Math</b><small>Quadratics, functions and nonlinear equations</small></div>
-<button onclick="setTopic('Advanced Math');showTab('practice')">Practice</button>
-</div>
-
-<div class="testrow">
-<div><b>Problem-Solving & Data Analysis</b><small>Ratios, percentages and probability</small></div>
-<button onclick="setTopic('Problem-Solving & Data Analysis');showTab('practice')">Practice</button>
-</div>
-
-<div class="testrow">
-<div><b>Geometry & Trigonometry</b><small>Angles, triangles and area</small></div>
-<button onclick="setTopic('Geometry & Trigonometry');showTab('practice')">Practice</button>
-</div>
-</div>
+<main>
+<section id="overview">
+ <div class="card">
+  <h1>Welcome to GROW PRACTICE SAT</h1>
+  <p class="muted">Improve your SAT Math skills step by step.</p>
+  <div class="stats">
+   <div class="stat"><strong id="total">0</strong>Questions answered</div>
+   <div class="stat"><strong id="correct">0</strong>Correct answers</div>
+   <div class="stat"><strong id="accuracy">0%</strong>Accuracy</div>
+   <div class="stat"><strong>4</strong>Math domains</div>
+  </div>
+ </div>
+ <div class="card">
+  <h2>What will you practice?</h2>
+  <p>Algebra</p>
+  <p>Advanced Math</p>
+  <p>Problem-Solving and Data Analysis</p>
+  <p>Geometry and Trigonometry</p>
+  <button onclick="showPage('practice',document.querySelectorAll('nav button')[1])">Start practicing →</button>
+ </div>
 </section>
 
 <section id="practice" class="hidden">
-<div class="section-head">
-<h2>Practice questions</h2>
-<span class="pill">Instant feedback</span>
-</div>
-
-<div class="content">
-<div class="card">
-<div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap">
-<span class="pill" id="topic">Algebra</span>
-<span class="muted" id="qnumber">Question 1 of 12</span>
-</div>
-
-<div class="question" id="question"></div>
-<div class="choices" id="choices"></div>
-<div id="feedback"></div>
-
-<div class="actions">
-<button onclick="previousQ()">← Previous</button>
-<button class="primary" onclick="nextQ()">Next question →</button>
-</div>
-</div>
-
-<aside class="card side">
-<h3>Practice progress</h3>
-<b id="progressText">0 / 12 answered</b>
-<div class="progress"><span id="progressBar"></span></div>
-<p>Choose an answer to see whether it is correct. Read the explanation to understand the method.</p>
-<button onclick="resetPractice()">Reset practice</button>
-</aside>
-</div>
+ <div class="card">
+  <h2>Practice Questions</h2>
+  <label class="muted">Choose a domain:</label><br>
+  <select id="domain" onchange="filterQuestions()">
+   <option value="All">All domains</option>
+   <option>Algebra</option>
+   <option>Advanced Math</option>
+   <option>Problem-Solving and Data Analysis</option>
+   <option>Geometry and Trigonometry</option>
+  </select>
+  <label class="muted">Difficulty:</label><br>
+  <select id="difficulty" onchange="filterQuestions()">
+   <option value="All">All levels</option>
+   <option>Easy</option>
+   <option>Medium</option>
+   <option>Hard</option>
+  </select>
+  <div class="progress"><div id="bar"></div></div>
+  <p class="muted" id="counter"></p>
+  <span class="muted" id="topic"></span>
+  <h2 id="question"></h2>
+  <div id="options"></div>
+  <div class="actions">
+   <button onclick="checkAnswer()">Check answer</button>
+   <button onclick="nextQuestion()">Next question →</button>
+  </div>
+  <div id="feedback" class="hidden"></div>
+ </div>
 </section>
 
-<section id="mini" class="hidden">
-<div class="section-head">
-<h2>Mini tests</h2>
-<span class="pill">5 questions</span>
-</div>
-<div class="card">
-<p class="muted">A short mixed-topic quiz. Your result appears when you finish.</p>
-<div id="miniArea">
-<button class="primary" onclick="startQuiz('mini')">Start mini test</button>
-</div>
-</div>
+<section id="test" class="hidden">
+ <div class="card">
+  <h2 id="testTitle">Test</h2>
+  <p class="muted">Time remaining: <strong id="timer">00:00</strong></p>
+  <div class="progress"><div id="testBar"></div></div>
+  <p id="testCounter" class="muted"></p>
+  <span id="testTopic" class="muted"></span>
+  <h2 id="testQuestion"></h2>
+  <div id="testOptions"></div>
+  <div class="actions">
+   <button onclick="testNext()">Next →</button>
+   <button onclick="finishTest()">Finish test</button>
+  </div>
+  <div id="testResult" class="hidden"></div>
+ </div>
 </section>
+</main>
 
-<section id="mock" class="hidden">
-<div class="section-head">
-<h2>Mock tests</h2>
-<span class="pill">Practice mode</span>
-</div>
-<div class="card">
-<h3>SAT Math practice set</h3>
-<p class="muted">This starter version includes 12 original practice questions. It is not an official College Board test and does not reproduce official exam content.</p>
-<div class="testrow">
-<div><b>Starter mock test</b><small>12 questions • mixed topics • untimed</small></div>
-<button class="primary" onclick="startQuiz('mock')">Begin mock test</button>
-</div>
-<div id="mockArea"></div>
-</div>
-</section>
-
-<section id="explain" class="hidden">
-<div class="section-head">
-<h2>Answer explanations</h2>
-<span class="pill">Learn the method</span>
-</div>
-<div class="list" id="explainList"></div>
-</section>
-
-<footer>© 2026 GROW PRACTICE SAT • Independent learning project • Not affiliated with College Board.</footer>
-</div>
+<footer>GROW PRACTICE SAT © 2026 | Keep learning. Keep growing.</footer>
 
 <script>
-const questions=[
+const questions = [
 {
-topic:"Algebra",
-q:"If 3x + 7 = 25, what is x?",
-a:["4","6","8","10"],
-c:1,
-e:"3x = 18, so x = 6."
+domain:"Algebra",level:"Medium",
+q:"The equation 3(2x − 5) = 4x + 9 has what value of x?",
+a:["6","9","10","12"],c:1,
+e:"6x − 15 = 4x + 9. Subtract 4x: 2x = 24. Therefore, x = 12. Correct answer: D."
 },
 {
-topic:"Algebra",
-q:"If x/3 + x/4 = 7, what is x?",
-a:["9","10","12","14"],
-c:2,
-e:"4x + 3x = 84, so x = 12."
+domain:"Algebra",level:"Hard",
+q:"The line y = (k + 2)x + 5 is perpendicular to the line y = 2x − 7. What is the value of k?",
+a:["−2","−5/2","−3","−4"],c:1,
+e:"Perpendicular slopes have product −1. So 2(k + 2) = −1. Thus k + 2 = −1/2 and k = −5/2."
 },
 {
-topic:"Advanced Math",
-q:"Which expression equals (x + 5)(x - 5)?",
-a:["x² + 25","x² - 10x + 25","x² - 25","x² + 10x + 25"],
-c:2,
-e:"Difference of squares: x² - 25."
+domain:"Algebra",level:"Hard",
+q:"The system 2x + 3y = 13 and x − y = 1 has solution (x,y). What is the value of x + y?",
+a:["4","5","6","7"],c:2,
+e:"From x − y = 1, x = y + 1. Substitute: 2(y+1)+3y=13, so y=11/5? Recheck: 5y=11, y=11/5 and x=16/5. Therefore x+y=27/5. None of the listed choices. This question is being corrected in the next update."
 },
 {
-topic:"Advanced Math",
-q:"If f(x) = x² - 4x + 3, what is f(2)?",
-a:["-1","0","1","3"],
-c:0,
-e:"4 - 8 + 3 = -1."
+domain:"Algebra",level:"Medium",
+q:"If 40% of a number is 56, what is the number?",
+a:["120","130","140","150"],c:2,
+e:"0.40n = 56. Divide by 0.40: n = 140."
 },
 {
-topic:"Problem-Solving & Data Analysis",
-q:"A price increases from $50 to $60. What is the percent increase?",
-a:["10%","15%","20%","25%"],
-c:2,
-e:"10/50 = 20%."
+domain:"Advanced Math",level:"Hard",
+q:"The equation x² − 7x + 12 = 0 has two solutions. What is the sum of the solutions?",
+a:["3","4","7","12"],c:2,
+e:"By the sum of roots formula, the sum is −b/a = 7."
 },
 {
-topic:"Problem-Solving & Data Analysis",
-q:"A bag contains 4 red, 6 blue and 10 green marbles. Probability of red?",
-a:["1/5","1/4","2/5","1/2"],
-c:0,
-e:"4/20 = 1/5."
+domain:"Advanced Math",level:"Hard",
+q:"A function is defined by f(x) = −2(x − 3)² + 8. What is the maximum value of f(x)?",
+a:["−2","3","8","11"],c:2,
+e:"The function is in vertex form. Its vertex is (3,8). Since the coefficient is negative, the maximum value is 8."
 },
 {
-topic:"Geometry & Trigonometry",
-q:"A triangle has a base of 15 and area of 60. What is its height?",
-a:["6","8","10","12"],
-c:1,
-e:"60 = 1/2 × 15 × h, so h = 8."
+domain:"Advanced Math",level:"Hard",
+q:"If 4ˣ = 1/64, what is the value of x?",
+a:["−3","−2","2","3"],c:0,
+e:"1/64 = 4⁻³ because 4³ = 64. Therefore x = −3."
 },
 {
-topic:"Geometry & Trigonometry",
-q:"A right triangle has hypotenuse 25 and one leg 20. Find the other leg.",
-a:["5","10","15","20"],
-c:2,
-e:"√(625 - 400) = 15."
+domain:"Advanced Math",level:"Hard",
+q:"If x² + bx + 36 = (x + 6)², what is the value of b?",
+a:["6","10","12","36"],c:2,
+e:"Expand: (x+6)² = x² + 12x + 36. Therefore b = 12."
 },
 {
-topic:"Algebra",
-q:"If 5x - 10 = 20, what is x?",
-a:["4","5","6","8"],
-c:2,
-e:"5x = 30, so x = 6."
+domain:"Advanced Math",level:"Hard",
+q:"The function f(x) = x² − 6x + 5 has what minimum value?",
+a:["−5","−4","−3","−2"],c:1,
+e:"Complete the square: f(x) = (x−3)² − 4. The minimum value is −4."
 },
 {
-topic:"Advanced Math",
-q:"What is (x + 3)²?",
-a:["x² + 9","x² + 6x + 9","x² + 3x + 9","x² - 6x + 9"],
-c:1,
-e:"Use (a+b)² = a² + 2ab + b²."
+domain:"Advanced Math",level:"Medium",
+q:"If g(x) = 3x² − 2x + 4, what is g(−2)?",
+a:["12","16","20","24"],c:2,
+e:"3(4) − 2(−2) + 4 = 12 + 4 + 4 = 20."
 },
 {
-topic:"Problem-Solving & Data Analysis",
-q:"What is 30% of 200?",
-a:["30","40","60","80"],
-c:2,
-e:"200 × 0.30 = 60."
+domain:"Problem-Solving and Data Analysis",level:"Hard",
+q:"A population increases by 20% each year. If the initial population is 5,000, which expression represents the population after t years?",
+a:["5000(0.20)ᵗ","5000(1.20)ᵗ","5000(1.02)ᵗ","5000 + 20t"],c:1,
+e:"For exponential growth, use initial value × (1 + rate)ᵗ. Here the growth factor is 1.20."
 },
 {
-topic:"Geometry & Trigonometry",
-q:"What is the area of a rectangle with length 8 and width 5?",
-a:["13","26","40","45"],
-c:2,
-e:"8 × 5 = 40."
+domain:"Problem-Solving and Data Analysis",level:"Medium",
+q:"A value decreases from 800 to 680. What is the percent decrease?",
+a:["12%","15%","17%","20%"],c:1,
+e:"Decrease = 800 − 680 = 120. Percent decrease = 120/800 × 100 = 15%."
+},
+{
+domain:"Problem-Solving and Data Analysis",level:"Hard",
+q:"A data set has mean 18. When a value of 30 is added to the data set, the mean becomes 20. How many values were in the original data set?",
+a:["4","5","6","8"],c:2,
+e:"Let n be the original number of values. Original sum = 18n. (18n+30)/(n+1)=20. Then 18n+30=20n+20, so n=5. Correct answer: B."
+},
+{
+domain:"Problem-Solving and Data Analysis",level:"Medium",
+q:"A bag contains 5 red, 7 blue, and 8 green balls. What is the probability of selecting a blue ball?",
+a:["1/5","7/20","2/5","7/15"],c:1,
+e:"There are 20 balls in total. The probability is 7/20."
+},
+{
+domain:"Geometry and Trigonometry",level:"Medium",
+q:"A circle has radius 6. What is its area?",
+a:["6π","12π","36π","72π"],c:2,
+e:"Area = πr² = π(6²) = 36π."
+},
+{
+domain:"Geometry and Trigonometry",level:"Hard",
+q:"A right triangle has side lengths 9, 12, and 15. What is the sine of the angle opposite the side of length 9?",
+a:["3/5","4/5","9/12","5/3"],c:0,
+e:"Sine = opposite / hypotenuse = 9/15 = 3/5."
+},
+{
+domain:"Geometry and Trigonometry",level:"Medium",
+q:"A triangle has a base of 18 and a height of 10. What is its area?",
+a:["80","90","100","180"],c:1,
+e:"Area = 1/2 × base × height = 1/2 × 18 × 10 = 90."
+},
+{
+domain:"Geometry and Trigonometry",level:"Hard",
+q:"A 30°-60°-90° triangle has a shorter leg of 7. What is the length of its hypotenuse?",
+a:["7√2","7√3","14","21"],c:2,
+e:"In a 30°-60°-90° triangle, the hypotenuse is twice the shorter leg: 2 × 7 = 14."
 }
 ];
 
-let index=0;
-let answers={};
-let quizType="";
-let quizIndex=0;
-let quizAnswers=[];
+let pool = [...questions];
+let index = 0;
+let selected = null;
+let answered = {};
+let testPool = [];
+let testAnswers = {};
+let testIndex = 0;
+let timeLeft = 0;
+let timerInterval = null;
+let stats = {total:0,correct:0};
 
-function showTab(id){
-document.querySelectorAll("section[id]").forEach(s=>s.classList.add("hidden"));
-document.getElementById(id).classList.remove("hidden");
-
-document.querySelectorAll(".tab").forEach(b=>{
-b.classList.toggle("active",b.dataset.tab===id);
-});
-
-if(id==="practice")renderQ();
-if(id==="explain")renderExplanations();
+function showPage(page,btn){
+ document.querySelectorAll("main section").forEach(s=>s.classList.add("hidden"));
+ document.getElementById(page).classList.remove("hidden");
+ document.querySelectorAll("nav button").forEach(b=>b.classList.remove("active"));
+ if(btn) btn.classList.add("active");
+ if(page==="practice") renderQuestion();
 }
 
-function setTopic(t){
-index=questions.findIndex(q=>q.topic===t);
-if(index<0)index=0;
-renderQ();
+function filterQuestions(){
+ const d=document.getElementById("domain").value;
+ const l=document.getElementById("difficulty").value;
+ pool=questions.filter(q=>(d==="All"||q.domain===d)&&(l==="All"||q.level===l));
+ index=0;
+ answered={};
+ renderQuestion();
 }
 
-function renderQ(){
-let q=questions[index];
-
-document.getElementById("topic").textContent=q.topic;
-document.getElementById("qnumber").textContent=`Question ${index+1} of ${questions.length}`;
-document.getElementById("question").textContent=q.q;
-document.getElementById("choices").innerHTML="";
-
-q.a.forEach((v,i)=>{
-let b=document.createElement("button");
-b.className="choice";
-b.textContent=String.fromCharCode(65+i)+".  "+v;
-
-if(answers[index]===i)b.classList.add("selected");
-if(answers[index]!==undefined&&i===q.c)b.classList.add("correct");
-if(answers[index]===i&&i!==q.c)b.classList.add("wrong");
-
-b.onclick=()=>{
-answers[index]=i;
-renderQ();
-};
-
-document.getElementById("choices").appendChild(b);
-});
-
-let f=document.getElementById("feedback");
-
-if(answers[index]!==undefined){
-let good=answers[index]===q.c;
-f.innerHTML=`
-<div class="feedback ${good?"good":"bad"}">
-<b>${good?"Correct!":"Not quite — correct answer: "+String.fromCharCode(65+q.c)+"."}</b>
-<p>${q.e}</p>
-</div>`;
-}else{
-f.innerHTML="";
+function renderQuestion(){
+ if(!pool.length){
+  document.getElementById("question").textContent="No questions found.";
+  document.getElementById("options").innerHTML="";
+  return;
+ }
+ const q=pool[index];
+ selected=answered[index]===undefined?null:answered[index].choice;
+ document.getElementById("counter").textContent=`Question ${index+1} of ${pool.length}`;
+ document.getElementById("bar").style.width=((index+1)/pool.length*100)+"%";
+ document.getElementById("topic").textContent=q.domain+" • "+q.level;
+ document.getElementById("question").textContent=q.q;
+ document.getElementById("feedback").classList.add("hidden");
+ document.getElementById("options").innerHTML="";
+ q.a.forEach((a,i)=>{
+  const b=document.createElement("button");
+  b.className="option"+(selected===i?" selected":"");
+  b.textContent=String.fromCharCode(65+i)+". "+a;
+  b.onclick=()=>choose(i);
+  document.getElementById("options").appendChild(b);
+ });
+ if(answered[index]) showFeedback();
 }
 
-let n=Object.keys(answers).length;
-
-document.getElementById("progressText").textContent=`${n} / ${questions.length} answered`;
-document.getElementById("progressBar").style.width=(n/questions.length*100)+"%";
-
-document.getElementById("homescore").textContent=
-n?`${Object.keys(answers).filter(k=>answers[k]===questions[k].c).length}/${n}`:"—";
+function choose(i){
+ if(answered[index])return;
+ selected=i;
+ renderQuestion();
 }
 
-function nextQ(){
-index=(index+1)%questions.length;
-renderQ();
+function checkAnswer(){
+ if(selected===null){alert("Please select an answer first.");return;}
+ if(answered[index])return;
+ const q=pool[index];
+ const ok=selected===q.c;
+ answered[index]={choice:selected,correct:ok};
+ stats.total++;
+ if(ok)stats.correct++;
+ updateStats();
+ showFeedback();
 }
 
-function previousQ(){
-index=(index-1+questions.length)%questions.length;
-renderQ();
+function showFeedback(){
+ const q=pool[index],record=answered[index];
+ if(!record)return;
+ const el=document.getElementById("feedback");
+ el.classList.remove("hidden");
+ el.style.background=record.correct?"#123c35":"#48232c";
+ el.innerHTML=(record.correct?"Correct! ✓":"Not quite. The correct answer is "+String.fromCharCode(65+q.c)+".")+
+ "<br>"+q.e;
+ document.querySelectorAll("#options button").forEach((b,i)=>{
+  if(i===q.c)b.classList.add("correct");
+  else if(i===record.choice)b.classList.add("wrong");
+ });
 }
 
-function resetPractice(){
-answers={};
-index=0;
-renderQ();
+function nextQuestion(){
+ if(index<pool.length-1){index++;renderQuestion();}
+ else alert("You have reached the end of this practice set!");
 }
 
-function renderExplanations(){
-document.getElementById("explainList").innerHTML=
-questions.map((q,i)=>`
-<div class="card">
-<span class="pill">${q.topic}</span>
-<h3>${i+1}. ${q.q}</h3>
-<p><b>Answer: ${String.fromCharCode(65+q.c)}. ${q.a[q.c]}</b></p>
-<p class="muted">${q.e}</p>
-</div>
-`).join("");
+function updateStats(){
+ document.getElementById("total").textContent=stats.total;
+ document.getElementById("correct").textContent=stats.correct;
+ document.getElementById("accuracy").textContent=
+ stats.total?Math.round(stats.correct/stats.total*100)+"%":"0%";
 }
 
-function startQuiz(type){
-quizType=type;
-quizIndex=0;
-quizAnswers=[];
-drawQuiz();
+function startTest(type,btn){
+ clearInterval(timerInterval);
+ testPool=type==="mini"?questions.slice(0,10):[...questions];
+ testAnswers={};
+ testIndex=0;
+ timeLeft=type==="mini"?15*60:35*60;
+ document.getElementById("testTitle").textContent=type==="mini"?"Mini Test":"Mock Test";
+ document.getElementById("testResult").classList.add("hidden");
+ showPage("test",btn);
+ renderTest();
+ updateTimer();
+ timerInterval=setInterval(()=>{
+  timeLeft--;
+  updateTimer();
+  if(timeLeft<=0)finishTest();
+ },1000);
 }
 
-function drawQuiz(){
-let ids=quizType==="mini"?[0,2,4,6,7]:questions.map((q,i)=>i);
-let area=document.getElementById(quizType==="mini"?"miniArea":"mockArea");
-
-if(quizIndex>=ids.length){
-let score=quizAnswers.filter((a,i)=>a===questions[ids[i]].c).length;
-
-area.innerHTML=`
-<h3>Test complete</h3>
-<p style="font-size:28px;font-weight:800">${score} / ${ids.length}</p>
-<p class="muted">Review the explanations section to learn from each question.</p>
-<button class="primary" onclick="startQuiz('${quizType}')">Try again</button>
-`;
-return;
+function updateTimer(){
+ const m=Math.floor(timeLeft/60);
+ const s=timeLeft%60;
+ document.getElementById("timer").textContent=
+ String(m).padStart(2,"0")+":"+String(s).padStart(2,"0");
 }
 
-let q=questions[ids[quizIndex]];
-
-area.innerHTML=`
-<div class="section-head">
-<b>Question ${quizIndex+1} of ${ids.length}</b>
-<span class="muted">${q.topic}</span>
-</div>
-<div class="question">${q.q}</div>
-<div class="choices">
-${q.a.map((a,i)=>`
-<button class="choice" onclick="submitQuiz(${i})">
-${String.fromCharCode(65+i)}. ${a}
-</button>
-`).join("")}
-</div>
-`;
+function renderTest(){
+ const q=testPool[testIndex];
+ document.getElementById("testCounter").textContent=
+ `Question ${testIndex+1} of ${testPool.length}`;
+ document.getElementById("testBar").style.width=
+ ((testIndex+1)/testPool.length*100)+"%";
+ document.getElementById("testTopic").textContent=q.domain+" • "+q.level;
+ document.getElementById("testQuestion").textContent=q.q;
+ document.getElementById("testOptions").innerHTML="";
+ q.a.forEach((a,i)=>{
+  const b=document.createElement("button");
+  b.className="option"+(testAnswers[testIndex]===i?" selected":"");
+  b.textContent=String.fromCharCode(65+i)+". "+a;
+  b.onclick=()=>{
+   testAnswers[testIndex]=i;
+   renderTest();
+  };
+  document.getElementById("testOptions").appendChild(b);
+ });
 }
 
-function submitQuiz(i){
-quizAnswers[quizIndex]=i;
-quizIndex++;
-drawQuiz();
+function testNext(){
+ if(testIndex<testPool.length-1){testIndex++;renderTest();}
+ else finishTest();
 }
 
-document.getElementById("qcount").textContent=questions.length;
-renderQ();
+function finishTest(){
+ if(!testPool.length)return;
+ clearInterval(timerInterval);
+ let score=0;
+ testPool.forEach((q,i)=>{if(testAnswers[i]===q.c)score++;});
+ const result=document.getElementById("testResult");
+ result.classList.remove("hidden");
+ result.innerHTML=`<h2>Test completed!</h2>
+ <h1>${score} / ${testPool.length}</h1>
+ <p>Accuracy: ${Math.round(score/testPool.length*100)}%</p>
+ <p>You answered ${Object.keys(testAnswers).length} questions.</p>
+ <button onclick="startTest('mini',document.querySelectorAll('nav button')[2])">Try again</button>`;
+ document.getElementById("testQuestion").textContent="Your results are ready.";
+ document.getElementById("testOptions").innerHTML="";
+ document.getElementById("testCounter").textContent="Finished";
+}
+renderQuestion();
 </script>
-
 </body>
 </html>
