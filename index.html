@@ -1,10 +1,12 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="google-site-verification" content="7dg7FhVxEenbldGpRGgna2PqOlZhpAdOazT43ZK1oRA" />
- <title>GROW PRACTICE SAT</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="google-site-verification" content="7dg7FhVxEenbldGpRGgna2PqOlZhpAdOazT43ZK1oRA">
+<title>GROW PRACTICE SAT</title>
+
 <style>
 :root{
   --bg:#080d18;
@@ -13,7 +15,7 @@
   --line:#273650;
   --text:#f1f5ff;
   --muted:#9aa9c2;
-  --blue:#6b9cff;
+  --blue:#78a5ff;
   --cyan:#52d6d0;
   --green:#4bd49b;
   --red:#ff7185;
@@ -26,39 +28,37 @@ body{
   margin:0;
   background:var(--bg);
   color:var(--text);
-  font-family:Arial, sans-serif;
+  font-family:Arial,sans-serif;
 }
 
 button{cursor:pointer;font:inherit}
 
-.app{
-  display:flex;
-  min-height:100vh;
-}
+.app{display:flex;min-height:100vh}
 
 .sidebar{
-  width:245px;
+  width:250px;
   background:#0d1524;
   border-right:1px solid var(--line);
-  padding:26px 18px;
+  padding:25px 17px;
   position:fixed;
   height:100vh;
+  overflow-y:auto;
 }
 
 .logo{
-  font-size:21px;
-  font-weight:800;
+  font-size:22px;
+  font-weight:900;
   letter-spacing:1px;
-  margin-bottom:8px;
+  margin-bottom:7px;
 }
 
 .logo span{color:var(--blue)}
 
 .logo-sub{
   color:var(--muted);
-  font-size:11px;
+  font-size:10px;
   letter-spacing:2px;
-  margin-bottom:38px;
+  margin-bottom:35px;
 }
 
 .nav-title{
@@ -71,10 +71,10 @@ button{cursor:pointer;font:inherit}
 .nav-btn{
   display:flex;
   align-items:center;
-  gap:12px;
+  gap:11px;
   width:100%;
   border:0;
-  padding:13px 14px;
+  padding:13px;
   color:#aab8d0;
   background:transparent;
   border-radius:10px;
@@ -88,49 +88,37 @@ button{cursor:pointer;font:inherit}
   color:white;
 }
 
-.nav-btn.active{
-  border-left:3px solid var(--blue);
-}
+.nav-btn.active{border-left:3px solid var(--blue)}
 
 .sidebar-bottom{
-  position:absolute;
-  bottom:25px;
-  left:20px;
-  right:20px;
+  margin-top:35px;
   color:#73839d;
   font-size:11px;
-  line-height:1.7;
+  line-height:1.8;
 }
 
 .main{
-  margin-left:245px;
-  width:calc(100% - 245px);
+  margin-left:250px;
+  width:calc(100% - 250px);
   padding:30px 38px;
-  max-width:1500px;
+  max-width:1600px;
 }
 
 .topbar{
   display:flex;
   justify-content:space-between;
   align-items:center;
-  margin-bottom:30px;
+  margin-bottom:28px;
+  gap:15px;
 }
 
-.topbar h2{
-  margin:0;
-  font-size:23px;
-}
-
-.topbar p{
-  color:var(--muted);
-  font-size:13px;
-  margin:7px 0 0;
-}
+.topbar h2{margin:0;font-size:24px}
+.topbar p{color:var(--muted);font-size:13px;margin:7px 0 0}
 
 .profile{
   background:var(--panel);
   border:1px solid var(--line);
-  padding:10px 15px;
+  padding:11px 15px;
   border-radius:12px;
   color:#dce7ff;
   font-size:13px;
@@ -142,8 +130,8 @@ button{cursor:pointer;font:inherit}
 .hero{
   background:linear-gradient(115deg,#172b4c,#17233b 60%,#172b42);
   border:1px solid #304768;
-  border-radius:18px;
-  padding:30px;
+  border-radius:20px;
+  padding:32px;
   margin-bottom:23px;
   position:relative;
   overflow:hidden;
@@ -154,9 +142,10 @@ button{cursor:pointer;font:inherit}
   position:absolute;
   right:30px;
   top:10px;
-  font-size:100px;
+  font-size:110px;
   font-weight:900;
   color:#ffffff08;
+  pointer-events:none;
 }
 
 .hero small{
@@ -165,17 +154,8 @@ button{cursor:pointer;font:inherit}
   font-weight:bold;
 }
 
-.hero h1{
-  font-size:30px;
-  margin:14px 0 10px;
-}
-
-.hero p{
-  color:#b4c4df;
-  max-width:550px;
-  line-height:1.6;
-  font-size:14px;
-}
+.hero h1{font-size:31px;margin:14px 0 10px}
+.hero p{color:#b4c4df;max-width:580px;line-height:1.7;font-size:14px}
 
 .primary-btn{
   background:var(--blue);
@@ -185,9 +165,18 @@ button{cursor:pointer;font:inherit}
   padding:12px 19px;
   font-weight:800;
   margin-top:10px;
+  transition:.2s;
 }
 
-.primary-btn:hover{filter:brightness(1.12)}
+.primary-btn:hover{filter:brightness(1.12);transform:translateY(-1px)}
+
+.secondary-btn{
+  background:#202e45;
+  color:#dce7ff;
+  border:1px solid var(--line);
+  padding:11px 16px;
+  border-radius:9px;
+}
 
 .stats-grid{
   display:grid;
@@ -199,39 +188,13 @@ button{cursor:pointer;font:inherit}
 .stat-card{
   background:var(--panel);
   border:1px solid var(--line);
-  padding:19px;
-  border-radius:14px;
+  padding:20px;
+  border-radius:15px;
 }
 
-.stat-card .icon{
-  font-size:20px;
-  margin-bottom:15px;
-}
-
-.stat-card .number{
-  font-size:27px;
-  font-weight:800;
-}
-
-.stat-card .label{
-  color:var(--muted);
-  font-size:12px;
-  margin-top:6px;
-}
-
-.section-heading{
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  margin:28px 0 15px;
-}
-
-.section-heading h3{margin:0;font-size:17px}
-
-.section-heading span{
-  color:var(--muted);
-  font-size:12px;
-}
+.stat-card .icon{font-size:21px;margin-bottom:14px}
+.stat-card .number{font-size:28px;font-weight:900}
+.stat-card .label{color:var(--muted);font-size:12px;margin-top:6px}
 
 .two-columns{
   display:grid;
@@ -242,27 +205,23 @@ button{cursor:pointer;font:inherit}
 .panel{
   background:var(--panel);
   border:1px solid var(--line);
-  border-radius:15px;
-  padding:21px;
+  border-radius:16px;
+  padding:22px;
+  margin-bottom:18px;
 }
 
-.panel h3{
-  font-size:16px;
-  margin:0 0 17px;
-}
+.panel h3{font-size:17px;margin:0 0 17px}
 
-.domain-list{
-  display:grid;
-  gap:13px;
-}
+.domain-list{display:grid;gap:12px}
 
 .domain-item{
   display:flex;
   justify-content:space-between;
   align-items:center;
+  gap:12px;
   background:var(--panel2);
   padding:14px;
-  border-radius:10px;
+  border-radius:11px;
 }
 
 .domain-item strong{font-size:13px}
@@ -272,13 +231,15 @@ button{cursor:pointer;font:inherit}
   background:#263d60;
   color:#dce8ff;
   border:0;
-  border-radius:7px;
-  padding:8px 12px;
+  border-radius:8px;
+  padding:9px 13px;
   font-size:11px;
 }
 
+.domain-item button:hover{background:#365785}
+
 .progress-line{
-  height:7px;
+  height:8px;
   background:#26344b;
   border-radius:20px;
   overflow:hidden;
@@ -289,13 +250,24 @@ button{cursor:pointer;font:inherit}
   height:100%;
   background:linear-gradient(90deg,var(--blue),var(--cyan));
   border-radius:20px;
+  width:0%;
 }
+
+.section-heading{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin:25px 0 15px;
+}
+
+.section-heading h3{margin:0;font-size:18px}
+.section-heading span{color:var(--muted);font-size:12px}
 
 .test-card{
   background:var(--panel);
   border:1px solid var(--line);
-  border-radius:15px;
-  padding:22px;
+  border-radius:16px;
+  padding:23px;
 }
 
 .test-card h3{margin:0 0 8px}
@@ -311,7 +283,7 @@ button{cursor:pointer;font:inherit}
 .test-meta span{
   background:#202e45;
   color:#b9c9e3;
-  padding:7px 10px;
+  padding:8px 11px;
   border-radius:7px;
   font-size:11px;
 }
@@ -319,7 +291,7 @@ button{cursor:pointer;font:inherit}
 .question-card{
   background:var(--panel);
   border:1px solid var(--line);
-  border-radius:15px;
+  border-radius:16px;
   padding:25px;
   margin-top:18px;
 }
@@ -327,21 +299,15 @@ button{cursor:pointer;font:inherit}
 .question-top{
   display:flex;
   justify-content:space-between;
+  gap:10px;
   color:var(--muted);
   font-size:12px;
   margin-bottom:20px;
 }
 
-.question-text{
-  font-size:19px;
-  line-height:1.6;
-  margin-bottom:22px;
-}
+.question-text{font-size:19px;line-height:1.6;margin-bottom:22px}
 
-.answers{
-  display:grid;
-  gap:11px;
-}
+.answers{display:grid;gap:11px}
 
 .answer-option{
   width:100%;
@@ -354,20 +320,10 @@ button{cursor:pointer;font:inherit}
   transition:.2s;
 }
 
-.answer-option:hover{
-  border-color:var(--blue);
-  background:#20314c;
-}
-
-.answer-option.correct{
-  border-color:var(--green);
-  background:#14372e;
-}
-
-.answer-option.wrong{
-  border-color:var(--red);
-  background:#3b202d;
-}
+.answer-option:hover{border-color:var(--blue);background:#20314c}
+.answer-option.correct{border-color:var(--green);background:#14372e}
+.answer-option.wrong{border-color:var(--red);background:#3b202d}
+.answer-option:disabled{cursor:default}
 
 .explanation{
   display:none;
@@ -390,35 +346,18 @@ button{cursor:pointer;font:inherit}
   margin-top:20px;
 }
 
-.secondary-btn{
-  background:#202e45;
-  color:#dce7ff;
-  border:1px solid var(--line);
-  padding:11px 16px;
-  border-radius:9px;
-}
-
-.timer{
-  color:var(--gold);
-  font-weight:800;
-  font-size:18px;
-}
+.timer{color:var(--gold);font-weight:800;font-size:18px}
 
 .result-box{
   text-align:center;
   padding:35px;
   background:var(--panel);
   border:1px solid var(--line);
-  border-radius:15px;
+  border-radius:16px;
   margin-top:20px;
 }
 
-.result-score{
-  font-size:48px;
-  font-weight:900;
-  color:var(--cyan);
-  margin:15px 0;
-}
+.result-score{font-size:48px;font-weight:900;color:var(--cyan);margin:15px 0}
 
 .leader-row{
   display:flex;
@@ -430,25 +369,14 @@ button{cursor:pointer;font:inherit}
   margin:10px 0;
 }
 
-.leader-left{
-  display:flex;
-  align-items:center;
-  gap:13px;
-}
-
-.rank{
-  color:var(--gold);
-  font-weight:800;
-}
-
-.leader-score{
-  color:var(--cyan);
-  font-weight:800;
-}
+.leader-left{display:flex;align-items:center;gap:13px}
+.rank{color:var(--gold);font-weight:800}
+.leader-score{color:var(--cyan);font-weight:800}
 
 .history-row{
   display:flex;
   justify-content:space-between;
+  gap:12px;
   padding:14px 0;
   border-bottom:1px solid var(--line);
   font-size:13px;
@@ -456,9 +384,44 @@ button{cursor:pointer;font:inherit}
 
 .muted{color:var(--muted)}
 
+.geometry-grid{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:15px;
+}
+
+.lesson-card{
+  background:linear-gradient(145deg,#17263d,#111a2b);
+  border:1px solid var(--line);
+  border-radius:15px;
+  padding:20px;
+  transition:.2s;
+}
+
+.lesson-card:hover{border-color:var(--blue);transform:translateY(-2px)}
+.lesson-icon{font-size:30px;margin-bottom:12px}
+.lesson-card h3{margin:0 0 8px;font-size:17px}
+.lesson-card p{color:var(--muted);font-size:12px;line-height:1.6}
+.lesson-card button{margin-top:8px}
+
+.formula{
+  background:#0b1423;
+  border:1px solid #304768;
+  padding:15px;
+  border-radius:10px;
+  margin:12px 0;
+  color:var(--cyan);
+  font-size:17px;
+  text-align:center;
+}
+
+.lesson-content{line-height:1.7;color:#dce7ff}
+.lesson-content h3{margin-top:22px}
+.lesson-content li{margin:8px 0}
+
 @media(max-width:950px){
-  .sidebar{width:190px}
-  .main{margin-left:190px;width:calc(100% - 190px);padding:25px}
+  .sidebar{width:200px}
+  .main{margin-left:200px;width:calc(100% - 200px);padding:24px}
   .stats-grid{grid-template-columns:repeat(2,1fr)}
 }
 
@@ -467,24 +430,28 @@ button{cursor:pointer;font:inherit}
     position:relative;
     width:100%;
     height:auto;
-    padding:15px;
+    padding:14px;
     border-right:0;
     border-bottom:1px solid var(--line);
   }
+  .logo{width:100%;font-size:20px}
   .logo-sub,.nav-title,.sidebar-bottom{display:none}
-  .sidebar{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
-  .logo{width:100%;margin-bottom:8px}
+  .sidebar{display:flex;align-items:center;gap:5px;flex-wrap:wrap}
   .nav-btn{width:auto;padding:9px;font-size:11px}
   .app{display:block}
-  .main{margin:0;width:100%;padding:18px}
-  .two-columns{grid-template-columns:1fr}
+  .main{margin:0;width:100%;padding:17px}
+  .two-columns,.geometry-grid{grid-template-columns:1fr}
+  .hero{padding:23px}
   .hero h1{font-size:24px}
   .topbar h2{font-size:19px}
+  .topbar{align-items:flex-start}
+  .profile{font-size:11px}
+  .question-card{padding:17px}
 }
 </style>
 </head>
-<body>
 
+<body>
 <div class="app">
 
 <aside class="sidebar">
@@ -496,6 +463,7 @@ button{cursor:pointer;font:inherit}
   <button class="nav-btn" onclick="showPage('practice',this)">✎ Practice</button>
   <button class="nav-btn" onclick="showPage('mini',this)">◷ Mini Test</button>
   <button class="nav-btn" onclick="showPage('mock',this)">▣ Full Mock Test</button>
+  <button class="nav-btn" onclick="showPage('geometry',this)">📐 Learn Geometry</button>
 
   <div class="nav-title">YOUR ACCOUNT</div>
   <button class="nav-btn" onclick="showPage('progress',this)">▤ My Progress</button>
@@ -577,11 +545,18 @@ button{cursor:pointer;font:inherit}
       <p class="muted">Overall accuracy</p>
       <div style="font-size:32px;font-weight:800" id="overviewAccuracy">0%</div>
       <div class="progress-line">
-        <div class="progress-fill" id="overviewProgress" style="width:0%"></div>
+        <div class="progress-fill" id="overviewProgress"></div>
       </div>
-      <p class="muted" style="margin-top:25px">Keep practicing consistently. Your progress is saved in this browser.</p>
+      <p class="muted" style="margin-top:25px">Your progress is saved in this browser.</p>
       <button class="secondary-btn" onclick="showPage('progress')">View my progress →</button>
     </div>
+  </div>
+
+  <div class="panel" style="margin-top:20px;background:linear-gradient(120deg,#172b4c,#17233b);border-color:#304768">
+    <div style="font-size:32px">📐</div>
+    <h3 style="font-size:21px;margin:12px 0">Learn Geometry</h3>
+    <p class="muted">Master SAT Geometry with clear lessons, formulas, examples and practice.</p>
+    <button class="primary-btn" onclick="showPage('geometry')">Explore Geometry →</button>
   </div>
 
 </section>
@@ -589,31 +564,17 @@ button{cursor:pointer;font:inherit}
 <section class="page" id="practice">
   <div class="section-heading">
     <h3>Practice questions</h3>
-    <span id="practiceCount">44 questions</span>
+    <span>44 questions</span>
   </div>
+
   <div class="panel">
     <p class="muted">Choose a domain to practice, or work through all questions.</p>
     <div class="domain-list">
-      <div class="domain-item">
-        <strong>All domains</strong>
-        <button onclick="startPractice('All')">Start</button>
-      </div>
-      <div class="domain-item">
-        <strong>Algebra</strong>
-        <button onclick="startPractice('Algebra')">Start</button>
-      </div>
-      <div class="domain-item">
-        <strong>Advanced Math</strong>
-        <button onclick="startPractice('Advanced Math')">Start</button>
-      </div>
-      <div class="domain-item">
-        <strong>Problem-Solving & Data Analysis</strong>
-        <button onclick="startPractice('Problem-Solving & Data Analysis')">Start</button>
-      </div>
-      <div class="domain-item">
-        <strong>Geometry & Trigonometry</strong>
-        <button onclick="startPractice('Geometry & Trigonometry')">Start</button>
-      </div>
+      <div class="domain-item"><strong>All domains</strong><button onclick="startPractice('All')">Start</button></div>
+      <div class="domain-item"><strong>Algebra</strong><button onclick="startPractice('Algebra')">Start</button></div>
+      <div class="domain-item"><strong>Advanced Math</strong><button onclick="startPractice('Advanced Math')">Start</button></div>
+      <div class="domain-item"><strong>Problem-Solving & Data Analysis</strong><button onclick="startPractice('Problem-Solving & Data Analysis')">Start</button></div>
+      <div class="domain-item"><strong>Geometry & Trigonometry</strong><button onclick="startPractice('Geometry & Trigonometry')">Start</button></div>
     </div>
   </div>
   <div id="practiceArea"></div>
@@ -636,7 +597,7 @@ button{cursor:pointer;font:inherit}
 <section class="page" id="mock">
   <div class="test-card">
     <h3>Full SAT Math Mock Test</h3>
-    <p>Challenge yourself with a full-length practice session containing 44 questions.</p>
+    <p>Challenge yourself with a full practice session containing 44 questions.</p>
     <div class="test-meta">
       <span>44 Questions</span>
       <span>70 Minutes</span>
@@ -647,6 +608,58 @@ button{cursor:pointer;font:inherit}
   <div id="mockArea"></div>
 </section>
 
+<section class="page" id="geometry">
+  <div class="hero">
+    <small>GEOMETRY ACADEMY</small>
+    <h1>Master Geometry.</h1>
+    <p>Learn important SAT Geometry concepts with simple explanations, essential formulas and practice questions.</p>
+  </div>
+
+  <div class="section-heading">
+    <h3>Choose your lesson</h3>
+    <span>5 learning modules</span>
+  </div>
+
+  <div class="geometry-grid">
+    <div class="lesson-card">
+      <div class="lesson-icon">📐</div>
+      <h3>01. Triangles</h3>
+      <p>Triangle types, angles, area, perimeter and the Pythagorean theorem.</p>
+      <button class="primary-btn" onclick="openLesson('triangles')">Start lesson →</button>
+    </div>
+
+    <div class="lesson-card">
+      <div class="lesson-icon">⭕</div>
+      <h3>02. Circles</h3>
+      <p>Radius, diameter, circumference, area and circle equations.</p>
+      <button class="primary-btn" onclick="openLesson('circles')">Start lesson →</button>
+    </div>
+
+    <div class="lesson-card">
+      <div class="lesson-icon">📏</div>
+      <h3>03. Special Right Triangles</h3>
+      <p>Understand 30-60-90 and 45-45-90 triangles.</p>
+      <button class="primary-btn" onclick="openLesson('special')">Start lesson →</button>
+    </div>
+
+    <div class="lesson-card">
+      <div class="lesson-icon">📊</div>
+      <h3>04. Trigonometry</h3>
+      <p>Learn sine, cosine, tangent and how to solve right triangles.</p>
+      <button class="primary-btn" onclick="openLesson('trigonometry')">Start lesson →</button>
+    </div>
+
+    <div class="lesson-card">
+      <div class="lesson-icon">🧊</div>
+      <h3>05. 3D Geometry</h3>
+      <p>Volume and surface area of common three-dimensional shapes.</p>
+      <button class="primary-btn" onclick="openLesson('3d')">Start lesson →</button>
+    </div>
+  </div>
+
+  <div id="lessonArea"></div>
+</section>
+
 <section class="page" id="progress">
   <div class="stats-grid">
     <div class="stat-card"><div class="number" id="progressTotal">0</div><div class="label">Answered</div></div>
@@ -654,6 +667,7 @@ button{cursor:pointer;font:inherit}
     <div class="stat-card"><div class="number" id="progressWrong">0</div><div class="label">Incorrect</div></div>
     <div class="stat-card"><div class="number" id="progressAccuracy">0%</div><div class="label">Accuracy</div></div>
   </div>
+
   <div class="panel">
     <h3>Test history</h3>
     <div id="testHistory"><p class="muted">No tests completed yet.</p></div>
@@ -667,9 +681,12 @@ button{cursor:pointer;font:inherit}
     <div id="leaderboardList"></div>
     <p class="muted" style="font-size:11px;margin-top:20px">This is a local leaderboard. A shared ranking across different users requires an online database.</p>
   </div>
-</section> <script>
+</section>
+
+<script>
+
 const questions = [
-{topic:"Algebra",q:"If 3x + 7 = 25, what is the value of x?",a:["4","6","8","10"],c:1,e:"Subtract 7 from both sides: 3x = 18. Divide by 3: x = 6."},
+{topic:"Algebra",q:"If 3x + 7 = 25, what is the value of x?",a:["4","6","8","10"],c:1,e:"Subtract 7: 3x = 18. Divide by 3: x = 6."},
 {topic:"Algebra",q:"If x/3 + x/4 = 7, what is the value of x?",a:["8","10","12","14"],c:2,e:"Multiply by 12: 4x + 3x = 84. Therefore 7x = 84 and x = 12."},
 {topic:"Algebra",q:"What is the solution to 5x - 9 = 16?",a:["3","4","5","6"],c:2,e:"Add 9: 5x = 25. Divide by 5: x = 5."},
 {topic:"Algebra",q:"If 2(x + 3) = 18, what is x?",a:["3","6","9","12"],c:1,e:"Divide by 2: x + 3 = 9. Subtract 3: x = 6."},
@@ -684,7 +701,7 @@ const questions = [
 {topic:"Advanced Math",q:"What are the solutions of x² - 9 = 0?",a:["-3 and 3","0 and 9","-9 and 9","3 only"],c:0,e:"x² = 9. Taking square roots gives x = -3 or x = 3."},
 {topic:"Advanced Math",q:"Factor: x² + 5x + 6.",a:["(x+1)(x+6)","(x+2)(x+3)","(x-2)(x-3)","(x+5)(x+1)"],c:1,e:"Find two numbers with product 6 and sum 5: 2 and 3."},
 {topic:"Advanced Math",q:"What is the vertex x-coordinate of y = (x - 4)² + 3?",a:["-4","-3","3","4"],c:3,e:"In vertex form y = (x - h)² + k, the vertex x-coordinate is h = 4."},
-{topic:"Advanced Math",q:"If f(x) = 2x² - 3, find f(2).",a:["3","5","7","11"],c:1,e:"f(2) = 2(2²) - 3 = 8 - 3 = 5. Correct answer is B."},
+{topic:"Advanced Math",q:"If f(x) = 2x² - 3, find f(2).",a:["3","5","7","11"],c:1,e:"f(2) = 2(2²) - 3 = 8 - 3 = 5."},
 {topic:"Advanced Math",q:"Which expression is equivalent to (x + 3)²?",a:["x² + 9","x² + 6x + 9","x² + 3x + 9","x² + 6x + 3"],c:1,e:"Use (a+b)² = a² + 2ab + b²."},
 {topic:"Advanced Math",q:"What is the value of x if x² - 5x + 6 = 0?",a:["1 and 6","-2 and -3","2 and 3","-1 and -6"],c:2,e:"Factor: (x - 2)(x - 3) = 0. So x = 2 or x = 3."},
 {topic:"Advanced Math",q:"Simplify: (x² - 16)/(x - 4), where x ≠ 4.",a:["x - 4","x + 4","x² + 4","x + 16"],c:1,e:"Factor the numerator: (x - 4)(x + 4). Cancel x - 4."},
@@ -719,189 +736,257 @@ const questions = [
 ];
 
 const titles = {
-overview:["Dashboard","Your SAT Math journey starts here."],
-practice:["Practice","Improve your skills one question at a time."],
-mini:["Mini Test","A quick SAT Math challenge."],
-mock:["Full Mock Test","Your complete practice session."],
-progress:["My Progress","Track your learning journey."],
-leaderboard:["Leaderboard","Your best test performances."]
+  overview:["Dashboard","Your SAT Math journey starts here."],
+  practice:["Practice","Improve your skills one question at a time."],
+  mini:["Mini Test","A quick SAT Math challenge."],
+  mock:["Full Mock Test","Your complete practice session."],
+  geometry:["Learn Geometry","Master SAT Geometry step by step."],
+  progress:["My Progress","Track your learning journey."],
+  leaderboard:["Leaderboard","Your best test performances."]
 };
 
-let stats = JSON.parse(localStorage.getItem("growSATstats") || '{"answered":0,"correct":0,"wrong":0,"history":[]}');
-let practiceQuestions = [];
-let practiceIndex = 0;
-let practiceAnswered = false;
-let testQuestions = [];
-let testIndex = 0;
-let testCorrect = 0;
-let testAnswers = [];
-let testMode = "";
-let testTimer = null;
-let secondsLeft = 0;
-let testFinished = false;
+let stats;
+try {
+  stats=JSON.parse(localStorage.getItem("growSATstats") ||
+    '{"answered":0,"correct":0,"wrong":0,"history":[]}');
+} catch(error) {
+  stats={answered:0,correct:0,wrong:0,history:[]};
+}
+
+let practiceQuestions=[];
+let practiceIndex=0;
+let practiceResponses=[];
+let testQuestions=[];
+let testIndex=0;
+let testAnswers=[];
+let testMode="";
+let testTimer=null;
+let secondsLeft=0;
+let testFinished=false;
 
 function saveStats(){
   localStorage.setItem("growSATstats",JSON.stringify(stats));
 }
 
 function showPage(id,btn){
+  const page=document.getElementById(id);
+  if(!page || !titles[id]) return;
+
   document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
-  document.getElementById(id).classList.add("active");
+  page.classList.add("active");
+
   document.querySelectorAll(".nav-btn").forEach(b=>b.classList.remove("active"));
+
   if(btn) btn.classList.add("active");
-  else{
-    const matching = [...document.querySelectorAll(".nav-btn")].find(b=>b.getAttribute("onclick").includes("'"+id+"'"));
+  else {
+    const matching=[...document.querySelectorAll(".nav-btn")]
+      .find(b=>(b.getAttribute("onclick") || "").includes("'"+id+"'"));
     if(matching) matching.classList.add("active");
   }
+
   document.getElementById("pageTitle").textContent=titles[id][0];
   document.getElementById("pageSubtitle").textContent=titles[id][1];
+
   if(id==="progress") renderProgress();
   if(id==="leaderboard") renderLeaderboard();
 }
 
 function updateDashboard(){
   const total=stats.answered;
-  const accuracy=total ? Math.round(stats.correct/total*100) : 0;
-  const best=stats.history.length ? Math.max(...stats.history.map(x=>x.percent)) : 0;
+  const accuracy=total?Math.round(stats.correct/total*100):0;
+  const best=stats.history.length
+    ?Math.max(...stats.history.map(x=>x.percent)):0;
 
   document.getElementById("totalAnswered").textContent=total;
   document.getElementById("accuracy").textContent=accuracy+"%";
   document.getElementById("streak").textContent=stats.correct;
-  document.getElementById("bestScore").textContent=stats.history.length ? best+"%" : "—";
+  document.getElementById("bestScore").textContent=
+    stats.history.length?best+"%":"—";
   document.getElementById("overviewAccuracy").textContent=accuracy+"%";
   document.getElementById("overviewProgress").style.width=accuracy+"%";
 }
 
 function renderProgress(){
   const total=stats.answered;
-  const accuracy=total ? Math.round(stats.correct/total*100) : 0;
+  const accuracy=total?Math.round(stats.correct/total*100):0;
+
   document.getElementById("progressTotal").textContent=total;
   document.getElementById("progressCorrect").textContent=stats.correct;
   document.getElementById("progressWrong").textContent=stats.wrong;
   document.getElementById("progressAccuracy").textContent=accuracy+"%";
 
   const history=document.getElementById("testHistory");
+
   if(!stats.history.length){
     history.innerHTML='<p class="muted">No tests completed yet.</p>';
-  }else{
+  } else {
     history.innerHTML=stats.history.slice().reverse().map(item=>
-      `<div class="history-row"><span>${item.name} · ${item.date}</span><strong>${item.score}/${item.total} (${item.percent}%)</strong></div>`
+      `<div class="history-row">
+        <span>${item.name} · ${item.date}</span>
+        <strong>${item.score}/${item.total} (${item.percent}%)</strong>
+      </div>`
     ).join("");
   }
 }
 
 function renderLeaderboard(){
   const list=document.getElementById("leaderboardList");
+
   if(!stats.history.length){
     list.innerHTML='<p class="muted">Complete a test to appear here.</p>';
     return;
   }
+
   const sorted=stats.history.slice().sort((a,b)=>b.percent-a.percent);
+
   list.innerHTML=sorted.map((item,i)=>`
     <div class="leader-row">
       <div class="leader-left">
         <span class="rank">#${i+1}</span>
-        <div><strong>${item.name}</strong><br><small class="muted">${item.date}</small></div>
+        <div><strong>${item.name}</strong><br>
+        <small class="muted">${item.date}</small></div>
       </div>
       <span class="leader-score">${item.percent}%</span>
     </div>
   `).join("");
 }
 
+/* PRACTICE */
+
 function startPractice(topic){
   showPage("practice");
-  practiceQuestions=topic==="All" ? [...questions] : questions.filter(q=>q.topic===topic);
+
+  practiceQuestions=topic==="All"
+    ?[...questions]
+    :questions.filter(q=>q.topic===topic);
+
   practiceIndex=0;
+  practiceResponses=Array(practiceQuestions.length).fill(null);
+
   renderPractice();
 }
 
 function renderPractice(){
   const area=document.getElementById("practiceArea");
+
   if(practiceIndex>=practiceQuestions.length){
     area.innerHTML=`
       <div class="result-box">
         <h2>Practice completed!</h2>
         <p class="muted">You have finished this question set.</p>
-        <button class="primary-btn" onclick="startPractice('All')">Practice again</button>
+        <button class="primary-btn" onclick="startPractice('All')">
+          Practice again
+        </button>
       </div>`;
     return;
   }
 
   const q=practiceQuestions[practiceIndex];
-  practiceAnswered=false;
+  const saved=practiceResponses[practiceIndex];
+
   area.innerHTML=`
     <div class="question-card">
       <div class="question-top">
         <span>${q.topic}</span>
         <span>Question ${practiceIndex+1} of ${practiceQuestions.length}</span>
       </div>
+
       <div class="question-text">${q.q}</div>
+
       <div class="answers">
         ${q.a.map((answer,i)=>`
-          <button class="answer-option" onclick="answerPractice(${i})">${String.fromCharCode(65+i)}. ${answer}</button>
+          <button class="answer-option"
+            ${saved!==null?"disabled":""}
+            onclick="answerPractice(${i})">
+            ${String.fromCharCode(65+i)}. ${answer}
+          </button>
         `).join("")}
       </div>
-      <div class="explanation" id="practiceExplanation"></div>
+
+      <div class="explanation ${saved!==null?"show":""}" id="practiceExplanation">
+        ${saved!==null
+          ?`<strong>${saved===q.c?"Correct!":"Not quite."}</strong><br>${q.e}`
+          :""}
+      </div>
+
       <div class="question-actions">
-        <button class="secondary-btn" onclick="practiceIndex=Math.max(0,practiceIndex-1);renderPractice()">← Previous</button>
-        <button class="primary-btn" onclick="nextPractice()">Next →</button>
+        <button class="secondary-btn"
+          onclick="previousPractice()"
+          ${practiceIndex===0?"disabled":""}>
+          ← Previous
+        </button>
+
+        <button class="primary-btn" onclick="nextPractice()">
+          ${practiceIndex===practiceQuestions.length-1?"Finish":"Next →"}
+        </button>
       </div>
     </div>`;
 }
 
 function answerPractice(choice){
-  if(practiceAnswered) return;
-  practiceAnswered=true;
+  if(practiceResponses[practiceIndex]!==null) return;
+
   const q=practiceQuestions[practiceIndex];
-  const buttons=document.querySelectorAll("#practiceArea .answer-option");
-  buttons.forEach((b,i)=>{
-    b.disabled=true;
-    if(i===q.c) b.classList.add("correct");
-    if(i===choice && choice!==q.c) b.classList.add("wrong");
-  });
+  practiceResponses[practiceIndex]=choice;
+
   stats.answered++;
+
   if(choice===q.c) stats.correct++;
   else stats.wrong++;
+
   saveStats();
   updateDashboard();
+  renderPractice();
+}
 
-  const explanation=document.getElementById("practiceExplanation");
-  explanation.innerHTML=`<strong>${choice===q.c?"Correct!":"Not quite."}</strong><br>${q.e}`;
-  explanation.classList.add("show");
+function previousPractice(){
+  if(practiceIndex>0){
+    practiceIndex--;
+    renderPractice();
+  }
 }
 
 function nextPractice(){
-  if(!practiceAnswered){
+  if(practiceResponses[practiceIndex]===null){
     alert("Choose an answer first.");
     return;
   }
+
   practiceIndex++;
   renderPractice();
 }
 
+/* MINI TEST AND FULL MOCK TEST */
+
 function startTest(mode){
   clearInterval(testTimer);
+
   testMode=mode;
   testQuestions=mode==="mini"
-    ? [...questions].sort(()=>Math.random()-.5).slice(0,11)
-    : [...questions];
-  testIndex=0;
-  testCorrect=0;
-  testAnswers=[];
-  testFinished=false;
-  secondsLeft=mode==="mini" ? 18*60 : 70*60;
+    ?[...questions].sort(()=>Math.random()-.5).slice(0,11)
+    :[...questions];
 
-  const area=document.getElementById(mode==="mini"?"miniArea":"mockArea");
+  testIndex=0;
+  testAnswers=Array(testQuestions.length).fill(null);
+  testFinished=false;
+  secondsLeft=mode==="mini"?18*60:70*60;
+
+  const area=document.getElementById(
+    mode==="mini"?"miniArea":"mockArea"
+  );
+
   area.innerHTML=`
     <div class="question-card">
       <div class="question-top">
-        <span id="testProgress">Question 1 of ${testQuestions.length}</span>
-        <span class="timer" id="testTimer">--:--</span>
+        <span id="testProgress"></span>
+        <span class="timer" id="testTimer"></span>
       </div>
       <div id="testQuestion"></div>
     </div>`;
+
   renderTestQuestion();
   updateTimer();
+
   testTimer=setInterval(()=>{
     secondsLeft--;
     updateTimer();
@@ -912,39 +997,50 @@ function startTest(mode){
 function updateTimer(){
   const timer=document.getElementById("testTimer");
   if(!timer) return;
+
   const m=Math.floor(secondsLeft/60);
   const s=secondsLeft%60;
-  timer.textContent=String(m).padStart(2,"0")+":"+String(s).padStart(2,"0");
+
+  timer.textContent=
+    String(m).padStart(2,"0")+":"+
+    String(s).padStart(2,"0");
 }
 
 function renderTestQuestion(){
   const q=testQuestions[testIndex];
+
   document.getElementById("testProgress").textContent=
     `Question ${testIndex+1} of ${testQuestions.length}`;
+
   document.getElementById("testQuestion").innerHTML=`
     <div class="question-text">${q.q}</div>
+
     <div class="answers">
       ${q.a.map((answer,i)=>`
-        <button class="answer-option" onclick="selectTestAnswer(${i})">${String.fromCharCode(65+i)}. ${answer}</button>
+        <button class="answer-option
+          ${testAnswers[testIndex]===i?"correct":""}"
+          onclick="selectTestAnswer(${i})">
+          ${String.fromCharCode(65+i)}. ${answer}
+        </button>
       `).join("")}
     </div>
+
     <div class="question-actions">
-      <button class="secondary-btn" onclick="previousTestQuestion()">← Previous</button>
-      <button class="primary-btn" onclick="nextTestQuestion()">${testIndex===testQuestions.length-1?"Finish test":"Next →"}</button>
+      <button class="secondary-btn"
+        onclick="previousTestQuestion()"
+        ${testIndex===0?"disabled":""}>
+        ← Previous
+      </button>
+
+      <button class="primary-btn" onclick="nextTestQuestion()">
+        ${testIndex===testQuestions.length-1?"Finish test":"Next →"}
+      </button>
     </div>`;
-  const saved=testAnswers[testIndex];
-  if(saved!==undefined){
-    document.querySelectorAll("#testQuestion .answer-option").forEach((b,i)=>{
-      if(i===saved) b.classList.add("correct");
-    });
-  }
 }
 
 function selectTestAnswer(choice){
   testAnswers[testIndex]=choice;
-  document.querySelectorAll("#testQuestion .answer-option").forEach((b,i)=>{
-    b.classList.toggle("correct",i===choice);
-  });
+  renderTestQuestion();
 }
 
 function previousTestQuestion(){
@@ -958,42 +1054,48 @@ function nextTestQuestion(){
   if(testIndex<testQuestions.length-1){
     testIndex++;
     renderTestQuestion();
-  }else{
+  } else {
     finishTest();
   }
 }
 
 function finishTest(){
   if(testFinished) return;
+
   testFinished=true;
   clearInterval(testTimer);
 
-  testCorrect=0;
+  let correct=0;
+
   testQuestions.forEach((q,i)=>{
-    if(testAnswers[i]===q.c) testCorrect++;
+    if(testAnswers[i]===q.c) correct++;
   });
 
   const total=testQuestions.length;
-  const percent=Math.round(testCorrect/total*100);
+  const percent=Math.round(correct/total*100);
   const name=testMode==="mini"?"Mini Test":"Full Mock Test";
 
   stats.history.push({
     name,
-    score:testCorrect,
+    score:correct,
     total,
     percent,
     date:new Date().toLocaleDateString()
   });
+
   saveStats();
   updateDashboard();
 
-  const area=document.getElementById(testMode==="mini"?"miniArea":"mockArea");
+  const area=document.getElementById(
+    testMode==="mini"?"miniArea":"mockArea"
+  );
+
   area.innerHTML=`
     <div class="result-box">
       <div style="font-size:35px">🏆</div>
       <h2>Test completed!</h2>
       <div class="result-score">${percent}%</div>
-      <p>You answered ${testCorrect} out of ${total} questions correctly.</p>
+      <p>You answered ${correct} out of ${total} questions correctly.</p>
       <p class="muted">${getResultMessage(percent)}</p>
       <button class="primary-btn" onclick="reviewTest()">Review answers</button>
       <button class="secondary-btn" onclick="startTest('${testMode}')">Try again</button>
@@ -1008,28 +1110,257 @@ function getResultMessage(percent){
 }
 
 function reviewTest(){
-  const area=document.getElementById(testMode==="mini"?"miniArea":"mockArea");
+  const area=document.getElementById(
+    testMode==="mini"?"miniArea":"mockArea"
+  );
+
   area.innerHTML=`
     <div class="question-card">
       <h3>Answer review</h3>
+
       ${testQuestions.map((q,i)=>`
         <div style="padding:16px 0;border-bottom:1px solid var(--line)">
           <strong>Question ${i+1}: ${q.q}</strong>
-          <p class="muted">Your answer: ${testAnswers[i]===undefined?"Not answered":q.a[testAnswers[i]]}</p>
+          <p class="muted">
+            Your answer:
+            ${testAnswers[i]===null?"Not answered":q.a[testAnswers[i]]}
+          </p>
           <p style="color:var(--green)">Correct answer: ${q.a[q.c]}</p>
           <p class="muted">${q.e}</p>
         </div>
       `).join("")}
-      <button class="primary-btn" onclick="showPage('progress')">View progress</button>
+
+      <button class="primary-btn" onclick="showPage('progress')">
+        View progress
+      </button>
     </div>`;
 }
 
+/* GEOMETRY ACADEMY */
+
+const lessons={
+  triangles:{
+    title:"Triangles",
+    intro:"A triangle is a polygon with three sides and three interior angles.",
+    theory:`
+      <h3>1. Types of triangles</h3>
+      <ul>
+        <li><strong>Equilateral:</strong> Three equal sides and three 60° angles.</li>
+        <li><strong>Isosceles:</strong> Two equal sides and two equal angles.</li>
+        <li><strong>Scalene:</strong> All sides have different lengths.</li>
+        <li><strong>Right triangle:</strong> One angle is exactly 90°.</li>
+      </ul>
+
+      <h3>2. Important formulas</h3>
+      <div class="formula">Area = ½ × base × height</div>
+      <div class="formula">Perimeter = a + b + c</div>
+      <div class="formula">a² + b² = c²</div>
+
+      <h3>3. Example</h3>
+      <p>A triangle has a base of 12 and a height of 5. Find its area.</p>
+      <p>Area = ½ × 12 × 5 = <strong>30 square units.</strong></p>
+
+      <h3>Remember</h3>
+      <p>The sum of the interior angles of every triangle is 180°.</p>
+    `,
+    question:"A triangle has a base of 14 and a height of 6. What is its area?",
+    answers:["20","42","84","48"],
+    correct:1,
+    explanation:"Area = ½ × 14 × 6 = 42 square units."
+  },
+
+  circles:{
+    title:"Circles",
+    intro:"A circle is a shape in which every point on its boundary is the same distance from its center.",
+    theory:`
+      <h3>1. Circle vocabulary</h3>
+      <ul>
+        <li><strong>Radius (r):</strong> Distance from the center to the circle.</li>
+        <li><strong>Diameter (d):</strong> A line through the center connecting two points on the circle.</li>
+        <li><strong>Circumference:</strong> The distance around the circle.</li>
+      </ul>
+
+      <h3>2. Important formulas</h3>
+      <div class="formula">Diameter = 2r</div>
+      <div class="formula">Circumference = 2πr = πd</div>
+      <div class="formula">Area = πr²</div>
+
+      <h3>3. Example</h3>
+      <p>A circle has a radius of 3. Find its area.</p>
+      <p>Area = π × 3² = <strong>9π.</strong></p>
+
+      <h3>Remember</h3>
+      <p>Do not confuse circumference with area. Circumference measures the boundary; area measures the space inside.</p>
+    `,
+    question:"A circle has a diameter of 12. What is its circumference?",
+    answers:["6π","12π","24π","36π"],
+    correct:1,
+    explanation:"Circumference = πd = 12π."
+  },
+
+  special:{
+    title:"Special Right Triangles",
+    intro:"Two special right triangles have side ratios that are especially useful on the SAT.",
+    theory:`
+      <h3>1. The 45°-45°-90° triangle</h3>
+      <p>Its two legs are equal. Its side ratio is:</p>
+      <div class="formula">1 : 1 : √2</div>
+      <p>If each leg is 5, the hypotenuse is 5√2.</p>
+
+      <h3>2. The 30°-60°-90° triangle</h3>
+      <p>Its side ratio is:</p>
+      <div class="formula">1 : √3 : 2</div>
+      <ul>
+        <li>Shortest side is opposite 30°.</li>
+        <li>Middle side is opposite 60°.</li>
+        <li>Longest side is the hypotenuse.</li>
+      </ul>
+
+      <h3>3. Example</h3>
+      <p>If the shortest side of a 30°-60°-90° triangle is 7:</p>
+      <p>Hypotenuse = 2 × 7 = <strong>14.</strong></p>
+      <p>Longer leg = 7√3.</p>
+    `,
+    question:"A 45°-45°-90° triangle has a leg of 6. What is its hypotenuse?",
+    answers:["6","6√2","12","3√2"],
+    correct:1,
+    explanation:"The side ratio is 1 : 1 : √2. Therefore the hypotenuse is 6√2."
+  },
+
+  trigonometry:{
+    title:"Trigonometry",
+    intro:"Trigonometry helps us find missing sides and angles in right triangles.",
+    theory:`
+      <h3>1. The three main ratios</h3>
+      <div class="formula">sin θ = Opposite / Hypotenuse</div>
+      <div class="formula">cos θ = Adjacent / Hypotenuse</div>
+      <div class="formula">tan θ = Opposite / Adjacent</div>
+
+      <h3>2. Remember SOH-CAH-TOA</h3>
+      <ul>
+        <li><strong>SOH:</strong> Sine = Opposite / Hypotenuse.</li>
+        <li><strong>CAH:</strong> Cosine = Adjacent / Hypotenuse.</li>
+        <li><strong>TOA:</strong> Tangent = Opposite / Adjacent.</li>
+      </ul>
+
+      <h3>3. Example</h3>
+      <p>A right triangle has an opposite side of 3 and a hypotenuse of 5.</p>
+      <p>sin θ = 3/5 = <strong>0.6.</strong></p>
+
+      <h3>Remember</h3>
+      <p>Opposite and adjacent sides depend on which angle θ you are using. The hypotenuse is always opposite the 90° angle.</p>
+    `,
+    question:"In a right triangle, the opposite side is 8 and the hypotenuse is 10. What is sin θ?",
+    answers:["0.4","0.6","0.8","1.25"],
+    correct:2,
+    explanation:"sin θ = opposite / hypotenuse = 8/10 = 0.8."
+  },
+
+  "3d":{
+    title:"3D Geometry",
+    intro:"Three-dimensional shapes have length, width and height.",
+    theory:`
+      <h3>1. Rectangular prism</h3>
+      <div class="formula">Volume = length × width × height</div>
+      <div class="formula">Surface Area = 2(lw + lh + wh)</div>
+
+      <h3>2. Cube</h3>
+      <div class="formula">Volume = s³</div>
+      <div class="formula">Surface Area = 6s²</div>
+
+      <h3>3. Cylinder</h3>
+      <div class="formula">Volume = πr²h</div>
+      <div class="formula">Surface Area = 2πr² + 2πrh</div>
+
+      <h3>4. Example</h3>
+      <p>A cube has a side length of 3.</p>
+      <p>Volume = 3³ = <strong>27 cubic units.</strong></p>
+
+      <h3>Remember</h3>
+      <p>Area is measured in square units. Volume is measured in cubic units.</p>
+    `,
+    question:"A rectangular prism has length 4, width 3 and height 5. What is its volume?",
+    answers:["12","20","60","120"],
+    correct:2,
+    explanation:"Volume = length × width × height = 4 × 3 × 5 = 60 cubic units."
+  }
+};
+
+let currentLesson=null;
+
+function openLesson(id){
+  const lesson=lessons[id];
+  if(!lesson) return;
+
+  currentLesson=id;
+
+  const area=document.getElementById("lessonArea");
+
+  area.innerHTML=`
+    <div class="panel" style="margin-top:22px">
+      <button class="secondary-btn" onclick="closeLesson()">← All lessons</button>
+
+      <div class="lesson-content">
+        <h2 style="margin-top:20px">${lesson.title}</h2>
+        <p class="muted">${lesson.intro}</p>
+        ${lesson.theory}
+
+        <div class="panel" style="background:#172238;margin-top:25px">
+          <h3>🧠 Quick practice</h3>
+          <p>${lesson.question}</p>
+
+          <div class="answers">
+            ${lesson.answers.map((answer,i)=>`
+              <button class="answer-option"
+                onclick="checkLessonAnswer(${i})">
+                ${String.fromCharCode(65+i)}. ${answer}
+              </button>
+            `).join("")}
+          </div>
+
+          <div id="lessonFeedback" class="explanation"></div>
+        </div>
+      </div>
+    </div>`;
+
+  area.scrollIntoView({behavior:"smooth",block:"start"});
+}
+
+function checkLessonAnswer(choice){
+  const lesson=lessons[currentLesson];
+  const buttons=document.querySelectorAll("#lessonArea .answer-option");
+  const feedback=document.getElementById("lessonFeedback");
+
+  if(feedback.classList.contains("show")) return;
+
+  buttons.forEach((button,i)=>{
+    button.disabled=true;
+    if(i===lesson.correct) button.classList.add("correct");
+    if(i===choice && choice!==lesson.correct) button.classList.add("wrong");
+  });
+
+  feedback.innerHTML=`
+    <strong>${choice===lesson.correct?"Correct!":"Not quite."}</strong><br>
+    ${lesson.explanation}`;
+  feedback.classList.add("show");
+}
+
+function closeLesson(){
+  document.getElementById("lessonArea").innerHTML="";
+  currentLesson=null;
+  document.getElementById("geometry").scrollIntoView({
+    behavior:"smooth",
+    block:"start"
+  });
+}
+
+/* INITIALIZE */
+
 updateDashboard();
 renderProgress();
-</script>
 
+</script>
 </main>
 </div>
-
 </body>
 </html>
