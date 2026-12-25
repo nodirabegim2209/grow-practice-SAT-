@@ -2,403 +2,409 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>GROW PRACTICE SAT</title>
 <style>
+:root{
+ --bg:#080d19;--panel:#111b2e;--panel2:#182640;
+ --line:#293b59;--text:#edf3ff;--muted:#94a6c5;
+ --blue:#5795ff;--green:#32c98b;--red:#ff7474;
+}
 *{box-sizing:border-box}
-body{margin:0;background:#0b1020;color:#eef2ff;font-family:Arial,sans-serif}
-header{padding:25px 7%;background:#111a30;border-bottom:1px solid #26334e}
-.logo{font-size:25px;font-weight:bold;color:#72a7ff}
-header p{color:#9eacc8;margin-bottom:0}
-nav{display:flex;gap:10px;flex-wrap:wrap;padding:18px 7%;background:#10182b}
-button,select{cursor:pointer;border:1px solid #344565;border-radius:9px;padding:11px 16px;background:#192641;color:white;font-size:14px}
-button:hover{background:#29416b}
-button.active{background:#2764cf;border-color:#4b8cff}
-main{max-width:1050px;margin:30px auto;padding:0 20px}
-.card{background:#121d33;border:1px solid #283954;border-radius:15px;padding:24px;margin-bottom:20px}
-h1,h2,h3{margin-top:0}
-.muted{color:#9eacc8}
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:15px}
-.stat{background:#192641;padding:20px;border-radius:12px}
-.stat strong{font-size:27px;display:block;color:#78aaff;margin-bottom:7px}
-#question{font-size:21px;line-height:1.6;margin:22px 0}
-.option{display:block;width:100%;text-align:left;margin:10px 0;padding:15px;background:#192641;border:1px solid #354968}
-.option.selected{border:2px solid #65a0ff;background:#213c65}
-.option.correct{border-color:#36c98b;background:#123c35}
-.option.wrong{border-color:#ff7272;background:#48232c}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,Arial,sans-serif}
+button,select{font:inherit}
+header{padding:25px 6%;background:linear-gradient(120deg,#101d37,#14294b);border-bottom:1px solid var(--line)}
+.brand{font-size:25px;font-weight:900;letter-spacing:1px}
+.brand span{color:var(--blue)}
+header p{color:var(--muted);margin-bottom:0}
+nav{display:flex;gap:9px;flex-wrap:wrap;padding:15px 6%;background:#0d1627;border-bottom:1px solid var(--line)}
+button{background:var(--panel2);color:var(--text);border:1px solid var(--line);padding:11px 16px;border-radius:10px;cursor:pointer;transition:.2s}
+button:hover{border-color:var(--blue);transform:translateY(-1px)}
+button.primary,.active{background:#2766c5;border-color:#5795ff}
+button:disabled{opacity:.4;cursor:not-allowed;transform:none}
+main{max-width:1120px;margin:30px auto;padding:0 20px}
+section{display:none}
+section.show{display:block}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:17px;padding:23px;margin-bottom:18px}
+.hero{background:linear-gradient(120deg,#142a4b,#17213a);padding:32px}
+.hero h1{font-size:clamp(28px,5vw,45px);margin:0 0 12px}
+.muted{color:var(--muted)}
+.small{font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px}
+.stat{background:var(--panel2);padding:20px;border-radius:13px}
+.stat strong{display:block;font-size:30px;color:#7eafff;margin-bottom:7px}
+.domain{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.domain h3{margin:0 0 7px}
+.domain p{margin:0;color:var(--muted);font-size:13px}
+.domain button{white-space:nowrap}
+select{background:var(--panel2);color:var(--text);border:1px solid var(--line);border-radius:9px;padding:11px;margin:7px 8px 7px 0}
+.progress{height:7px;background:#263650;border-radius:20px;overflow:hidden;margin:14px 0}
+.progress div{height:100%;background:linear-gradient(90deg,#397ce9,#70b6ff);width:0;transition:.3s}
+.meta{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;color:var(--muted);font-size:13px}
+#question,#testQuestion{font-size:21px;line-height:1.65;margin:23px 0}
+.option{display:block;width:100%;text-align:left;margin:10px 0;padding:15px 17px;background:#17243b;border:1px solid #344967;border-radius:11px}
+.option.selected{border:2px solid var(--blue);background:#20385e}
+.option.correct{border:2px solid var(--green);background:#12392f}
+.option.wrong{border:2px solid var(--red);background:#42232b}
 .actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
-#feedback{padding:15px;border-radius:10px;margin-top:15px;line-height:1.6}
-.progress{height:8px;background:#283954;border-radius:10px;overflow:hidden}
-#bar{height:100%;width:0;background:#5c9cff}
-.hidden{display:none}
-select{max-width:100%;margin:5px 0 15px}
-footer{text-align:center;padding:30px;color:#8190ad}
-@media(max-width:600px){header{padding:20px}#question{font-size:18px}.card{padding:17px}}
+.feedback{margin-top:20px;padding:18px;border-radius:12px;line-height:1.7;background:#172a43;border:1px solid var(--line)}
+.feedback.good{border-color:#238e67;background:#10382f}
+.feedback.bad{border-color:#a94d58;background:#3b2029}
+.feedback h3{margin:0 0 8px}
+.tag{display:inline-block;padding:6px 10px;border-radius:20px;background:#243957;color:#a9caff;font-size:12px}
+.timer{font-size:24px;font-weight:bold;color:#8dbaff}
+.question-nav{display:flex;gap:7px;flex-wrap:wrap;margin:15px 0}
+.question-nav button{padding:8px 11px;min-width:38px}
+.result-number{font-size:42px;color:#80b2ff;font-weight:800}
+footer{text-align:center;padding:35px;color:var(--muted);font-size:13px}
+.hidden{display:none!important}
+@media(max-width:600px){
+ header{padding:20px}main{padding:0 12px}.card{padding:17px}
+ nav{padding:12px}.hero{padding:23px}
+ #question,#testQuestion{font-size:18px}
+ .domain{align-items:flex-start;flex-direction:column}
+}
 </style>
 </head>
 <body>
 
 <header>
- <div class="logo">GROW PRACTICE SAT</div>
- <p>Your journey to a higher SAT Math score starts here.</p>
+ <div class="brand">GROW <span>PRACTICE SAT</span></div>
+ <p>Think smarter. Practice harder. Grow your score.</p>
 </header>
 
 <nav>
- <button class="active" onclick="showPage('overview',this)">Overview</button>
- <button onclick="showPage('practice',this)">Practice</button>
+ <button class="active" onclick="page('home',this)">Overview</button>
+ <button onclick="page('practice',this)">Practice</button>
  <button onclick="startTest('mini',this)">Mini Test</button>
- <button onclick="startTest('mock',this)">Mock Test</button>
+ <button onclick="startTest('mock',this)">Full Mock Test</button>
+ <button onclick="page('results',this)">My Progress</button>
 </nav>
 
 <main>
-<section id="overview">
- <div class="card">
-  <h1>Welcome to GROW PRACTICE SAT</h1>
-  <p class="muted">Improve your SAT Math skills step by step.</p>
-  <div class="stats">
-   <div class="stat"><strong id="total">0</strong>Questions answered</div>
-   <div class="stat"><strong id="correct">0</strong>Correct answers</div>
-   <div class="stat"><strong id="accuracy">0%</strong>Accuracy</div>
-   <div class="stat"><strong>4</strong>Math domains</div>
-  </div>
+
+<section id="home" class="show">
+ <div class="card hero">
+  <span class="tag">YOUR SAT MATH JOURNEY</span>
+  <h1>Build your SAT Math confidence.</h1>
+  <p class="muted">44-question practice, detailed explanations and focused learning.</p>
+  <button class="primary" onclick="page('practice',document.querySelectorAll('nav button')[1])">Start practicing →</button>
  </div>
+
+ <div class="grid">
+  <div class="stat"><strong>44</strong>Questions in full mock</div>
+  <div class="stat"><strong>70 min</strong>Mock test time</div>
+  <div class="stat"><strong>4</strong>Math domains</div>
+  <div class="stat"><strong id="homeAccuracy">0%</strong>Your accuracy</div>
+ </div>
+
  <div class="card">
-  <h2>What will you practice?</h2>
-  <p>Algebra</p>
-  <p>Advanced Math</p>
-  <p>Problem-Solving and Data Analysis</p>
-  <p>Geometry and Trigonometry</p>
-  <button onclick="showPage('practice',document.querySelectorAll('nav button')[1])">Start practicing →</button>
+  <h2>Choose your next step</h2>
+  <div class="grid">
+   <div class="card domain">
+    <div><h3>Algebra</h3><p>Equations, inequalities and systems</p></div>
+    <button onclick="openDomain('Algebra')">Practice</button>
+   </div>
+   <div class="card domain">
+    <div><h3>Advanced Math</h3><p>Quadratics, functions and nonlinear equations</p></div>
+    <button onclick="openDomain('Advanced Math')">Practice</button>
+   </div>
+   <div class="card domain">
+    <div><h3>Problem-Solving & Data Analysis</h3><p>Ratios, statistics and probability</p></div>
+    <button onclick="openDomain('Problem-Solving and Data Analysis')">Practice</button>
+   </div>
+   <div class="card domain">
+    <div><h3>Geometry & Trigonometry</h3><p>Angles, circles and triangles</p></div>
+    <button onclick="openDomain('Geometry and Trigonometry')">Practice</button>
+   </div>
+  </div>
  </div>
 </section>
 
-<section id="practice" class="hidden">
+<section id="practice">
  <div class="card">
-  <h2>Practice Questions</h2>
-  <label class="muted">Choose a domain:</label><br>
-  <select id="domain" onchange="filterQuestions()">
+  <h2>Practice questions</h2>
+  <p class="muted">Choose a domain and difficulty. Check your answer to see its explanation.</p>
+  <select id="domainFilter" onchange="filterPractice()">
    <option value="All">All domains</option>
-   <option>Algebra</option>
-   <option>Advanced Math</option>
-   <option>Problem-Solving and Data Analysis</option>
-   <option>Geometry and Trigonometry</option>
+   <option value="Algebra">Algebra</option>
+   <option value="Advanced Math">Advanced Math</option>
+   <option value="Problem-Solving and Data Analysis">Problem-Solving & Data Analysis</option>
+   <option value="Geometry and Trigonometry">Geometry & Trigonometry</option>
   </select>
-  <label class="muted">Difficulty:</label><br>
-  <select id="difficulty" onchange="filterQuestions()">
-   <option value="All">All levels</option>
-   <option>Easy</option>
-   <option>Medium</option>
-   <option>Hard</option>
+  <select id="levelFilter" onchange="filterPractice()">
+   <option value="All">All difficulties</option>
+   <option>Easy</option><option>Medium</option><option>Hard</option>
   </select>
-  <div class="progress"><div id="bar"></div></div>
-  <p class="muted" id="counter"></p>
-  <span class="muted" id="topic"></span>
+  <div class="progress"><div id="practiceBar"></div></div>
+  <div class="meta"><span id="practiceCount"></span><span id="practiceTopic"></span></div>
   <h2 id="question"></h2>
   <div id="options"></div>
   <div class="actions">
-   <button onclick="checkAnswer()">Check answer</button>
-   <button onclick="nextQuestion()">Next question →</button>
+   <button class="primary" onclick="checkPractice()">Check answer</button>
+   <button onclick="nextPractice()">Next question →</button>
   </div>
-  <div id="feedback" class="hidden"></div>
+  <div id="explanation" class="hidden"></div>
  </div>
 </section>
 
-<section id="test" class="hidden">
+<section id="test">
  <div class="card">
-  <h2 id="testTitle">Test</h2>
-  <p class="muted">Time remaining: <strong id="timer">00:00</strong></p>
+  <div class="meta">
+   <span id="testTitle">Full Mock Test</span>
+   <span class="timer" id="timer">70:00</span>
+  </div>
+  <p class="muted small">Choose one answer for each question. You can move between questions.</p>
   <div class="progress"><div id="testBar"></div></div>
-  <p id="testCounter" class="muted"></p>
-  <span id="testTopic" class="muted"></span>
+  <div class="meta"><span id="testCount"></span><span id="testDomain"></span></div>
   <h2 id="testQuestion"></h2>
   <div id="testOptions"></div>
+  <div class="question-nav" id="questionNav"></div>
   <div class="actions">
-   <button onclick="testNext()">Next →</button>
-   <button onclick="finishTest()">Finish test</button>
+   <button onclick="moveTest(-1)">← Previous</button>
+   <button class="primary" onclick="moveTest(1)">Next →</button>
+   <button onclick="finishTest()">Submit test</button>
   </div>
   <div id="testResult" class="hidden"></div>
  </div>
 </section>
-</main>
 
-<footer>GROW PRACTICE SAT © 2026 | Keep learning. Keep growing.</footer>
+<section id="results">
+ <div class="card">
+  <h2>Your learning progress</h2>
+  <div class="grid">
+   <div class="stat"><strong id="statAnswered">0</strong>Practice answers checked</div>
+   <div class="stat"><strong id="statCorrect">0</strong>Correct answers</div>
+   <div class="stat"><strong id="statAccuracy">0%</strong>Accuracy</div>
+  </div>
+  <p class="muted">Your practice statistics are saved in this browser.</p>
+  <button onclick="resetProgress()">Reset progress</button>
+ </div>
+ <div class="card">
+  <h3>Study tip</h3>
+  <p class="muted">Review every incorrect answer. Understanding the method is more valuable than memorizing the answer.</p>
+ </div>
+</section>
+
+</main>
+<footer>GROW PRACTICE SAT © 2026 · Independent learning project · Not affiliated with College Board.</footer>
 
 <script>
 const questions = [
-{
-domain:"Algebra",level:"Medium",
-q:"The equation 3(2x − 5) = 4x + 9 has what value of x?",
-a:["6","9","10","12"],c:1,
-e:"6x − 15 = 4x + 9. Subtract 4x: 2x = 24. Therefore, x = 12. Correct answer: D."
-},
-{
-domain:"Algebra",level:"Hard",
-q:"The line y = (k + 2)x + 5 is perpendicular to the line y = 2x − 7. What is the value of k?",
-a:["−2","−5/2","−3","−4"],c:1,
-e:"Perpendicular slopes have product −1. So 2(k + 2) = −1. Thus k + 2 = −1/2 and k = −5/2."
-},
-{
-domain:"Algebra",level:"Hard",
-q:"The system 2x + 3y = 13 and x − y = 1 has solution (x,y). What is the value of x + y?",
-a:["4","5","6","7"],c:2,
-e:"From x − y = 1, x = y + 1. Substitute: 2(y+1)+3y=13, so y=11/5? Recheck: 5y=11, y=11/5 and x=16/5. Therefore x+y=27/5. None of the listed choices. This question is being corrected in the next update."
-},
-{
-domain:"Algebra",level:"Medium",
-q:"If 40% of a number is 56, what is the number?",
-a:["120","130","140","150"],c:2,
-e:"0.40n = 56. Divide by 0.40: n = 140."
-},
-{
-domain:"Advanced Math",level:"Hard",
-q:"The equation x² − 7x + 12 = 0 has two solutions. What is the sum of the solutions?",
-a:["3","4","7","12"],c:2,
-e:"By the sum of roots formula, the sum is −b/a = 7."
-},
-{
-domain:"Advanced Math",level:"Hard",
-q:"A function is defined by f(x) = −2(x − 3)² + 8. What is the maximum value of f(x)?",
-a:["−2","3","8","11"],c:2,
-e:"The function is in vertex form. Its vertex is (3,8). Since the coefficient is negative, the maximum value is 8."
-},
-{
-domain:"Advanced Math",level:"Hard",
-q:"If 4ˣ = 1/64, what is the value of x?",
-a:["−3","−2","2","3"],c:0,
-e:"1/64 = 4⁻³ because 4³ = 64. Therefore x = −3."
-},
-{
-domain:"Advanced Math",level:"Hard",
-q:"If x² + bx + 36 = (x + 6)², what is the value of b?",
-a:["6","10","12","36"],c:2,
-e:"Expand: (x+6)² = x² + 12x + 36. Therefore b = 12."
-},
-{
-domain:"Advanced Math",level:"Hard",
-q:"The function f(x) = x² − 6x + 5 has what minimum value?",
-a:["−5","−4","−3","−2"],c:1,
-e:"Complete the square: f(x) = (x−3)² − 4. The minimum value is −4."
-},
-{
-domain:"Advanced Math",level:"Medium",
-q:"If g(x) = 3x² − 2x + 4, what is g(−2)?",
-a:["12","16","20","24"],c:2,
-e:"3(4) − 2(−2) + 4 = 12 + 4 + 4 = 20."
-},
-{
-domain:"Problem-Solving and Data Analysis",level:"Hard",
-q:"A population increases by 20% each year. If the initial population is 5,000, which expression represents the population after t years?",
-a:["5000(0.20)ᵗ","5000(1.20)ᵗ","5000(1.02)ᵗ","5000 + 20t"],c:1,
-e:"For exponential growth, use initial value × (1 + rate)ᵗ. Here the growth factor is 1.20."
-},
-{
-domain:"Problem-Solving and Data Analysis",level:"Medium",
-q:"A value decreases from 800 to 680. What is the percent decrease?",
-a:["12%","15%","17%","20%"],c:1,
-e:"Decrease = 800 − 680 = 120. Percent decrease = 120/800 × 100 = 15%."
-},
-{
-domain:"Problem-Solving and Data Analysis",level:"Hard",
-q:"A data set has mean 18. When a value of 30 is added to the data set, the mean becomes 20. How many values were in the original data set?",
-a:["4","5","6","8"],c:2,
-e:"Let n be the original number of values. Original sum = 18n. (18n+30)/(n+1)=20. Then 18n+30=20n+20, so n=5. Correct answer: B."
-},
-{
-domain:"Problem-Solving and Data Analysis",level:"Medium",
-q:"A bag contains 5 red, 7 blue, and 8 green balls. What is the probability of selecting a blue ball?",
-a:["1/5","7/20","2/5","7/15"],c:1,
-e:"There are 20 balls in total. The probability is 7/20."
-},
-{
-domain:"Geometry and Trigonometry",level:"Medium",
-q:"A circle has radius 6. What is its area?",
-a:["6π","12π","36π","72π"],c:2,
-e:"Area = πr² = π(6²) = 36π."
-},
-{
-domain:"Geometry and Trigonometry",level:"Hard",
-q:"A right triangle has side lengths 9, 12, and 15. What is the sine of the angle opposite the side of length 9?",
-a:["3/5","4/5","9/12","5/3"],c:0,
-e:"Sine = opposite / hypotenuse = 9/15 = 3/5."
-},
-{
-domain:"Geometry and Trigonometry",level:"Medium",
-q:"A triangle has a base of 18 and a height of 10. What is its area?",
-a:["80","90","100","180"],c:1,
-e:"Area = 1/2 × base × height = 1/2 × 18 × 10 = 90."
-},
-{
-domain:"Geometry and Trigonometry",level:"Hard",
-q:"A 30°-60°-90° triangle has a shorter leg of 7. What is the length of its hypotenuse?",
-a:["7√2","7√3","14","21"],c:2,
-e:"In a 30°-60°-90° triangle, the hypotenuse is twice the shorter leg: 2 × 7 = 14."
-}
+/* ALGEBRA — 11 */
+{d:"Algebra",l:"Medium",q:"The equation 3(2x − 5) = 4x + 9 has what value of x?",a:["9","10","12","14"],c:2,e:"Expand: 6x − 15 = 4x + 9. Subtract 4x: 2x − 15 = 9. Add 15: 2x = 24. Therefore, x = 12."},
+{d:"Algebra",l:"Hard",q:"The line y = (k + 2)x + 5 is perpendicular to the line y = 2x − 7. What is k?",a:["−2","−5/2","−3","−4"],c:1,e:"Perpendicular slopes have product −1. Thus 2(k + 2) = −1. Then k + 2 = −1/2, so k = −5/2."},
+{d:"Algebra",l:"Medium",q:"The system 2x + 3y = 19 and x − y = 2 has solution (x,y). What is x + y?",a:["6","7","8","9"],c:2,e:"From x − y = 2, x = y + 2. Substitute: 2(y+2)+3y=19. So 5y=15, y=3 and x=5. Therefore x+y=8."},
+{d:"Algebra",l:"Easy",q:"Forty percent of a number is 56. What is the number?",a:["120","130","140","150"],c:2,e:"Let n be the number. 0.40n = 56. Divide by 0.40: n = 140."},
+{d:"Algebra",l:"Hard",q:"The lines y = 3x − 4 and y = −x + 12 intersect at (x,y). What is x + y?",a:["10","11","12","13"],c:2,e:"Set the equations equal: 3x−4=−x+12. Then 4x=16, x=4. Substitute: y=8. So x+y=12."},
+{d:"Algebra",l:"Medium",q:"The equation |2x − 5| = 9 has two solutions. What is their sum?",a:["3","4","5","7"],c:2,e:"Case 1: 2x−5=9 gives x=7. Case 2: 2x−5=−9 gives x=−2. Their sum is 5."},
+{d:"Algebra",l:"Medium",q:"A line has slope 3 and passes through (2,7). Which equation represents the line?",a:["y=3x+1","y=3x−1","y=2x+3","y=7x+2"],c:0,e:"Use y=mx+b. Substitute (2,7): 7=3(2)+b, so b=1. The equation is y=3x+1."},
+{d:"Algebra",l:"Hard",q:"If 5/(x − 1) = 2, what is x?",a:["2","3","3.5","4"],c:2,e:"Multiply both sides by x−1: 5=2(x−1). Then 5=2x−2, so 2x=7 and x=3.5."},
+{d:"Algebra",l:"Medium",q:"The system 3x + 2y = 16 and x + y = 6 has solution (x,y). What is 2x − y?",a:["4","5","6","7"],c:2,e:"From x+y=6, y=6−x. Substitute: 3x+2(6−x)=16, so x=4 and y=2. Then 2x−y=8−2=6."},
+{d:"Algebra",l:"Medium",q:"A jacket's price is reduced by 20% to $80. What was its original price?",a:["$90","$96","$100","$120"],c:2,e:"After a 20% discount, 80% of the original remains. Let p be the original price: 0.8p=80, so p=$100."},
+{d:"Algebra",l:"Hard",q:"For which values of x is 4 − 3x < 16 true?",a:["x < −4","x > −4","x < 4","x > 4"],c:1,e:"Subtract 4: −3x < 12. Divide by −3 and reverse the inequality: x > −4."},
+
+/* ADVANCED MATH — 11 */
+{d:"Advanced Math",l:"Medium",q:"The equation x² − 7x + 12 = 0 has two solutions. What is their sum?",a:["3","4","7","12"],c:2,e:"Factor: (x−3)(x−4)=0. The solutions are 3 and 4. Their sum is 7. This also follows from −b/a."},
+{d:"Advanced Math",l:"Hard",q:"The function f(x) = −2(x − 3)² + 8 is defined for all real x. What is its maximum value?",a:["−2","3","8","11"],c:2,e:"The function is in vertex form. Its vertex is (3,8). Since the coefficient of the squared term is negative, the parabola opens downward. Its maximum is 8."},
+{d:"Advanced Math",l:"Hard",q:"If 4ˣ = 1/64, what is x?",a:["−3","−2","2","3"],c:0,e:"Since 64=4³, 1/64=4⁻³. Therefore x=−3."},
+{d:"Advanced Math",l:"Medium",q:"If x² + bx + 36 = (x + 6)² for all x, what is b?",a:["6","10","12","36"],c:2,e:"Expand the right side: (x+6)²=x²+12x+36. Comparing coefficients gives b=12."},
+{d:"Advanced Math",l:"Hard",q:"The function f(x) = x² − 6x + 5 has what minimum value?",a:["−5","−4","−3","−2"],c:1,e:"Complete the square: x²−6x+5=(x−3)²−4. The squared term is at least 0, so the minimum is −4."},
+{d:"Advanced Math",l:"Hard",q:"The polynomial p(x)=x³−4x²−x+4 has three real zeros. What is the greatest zero?",a:["−1","1","3","4"],c:3,e:"Factor by grouping: x²(x−4)−1(x−4)=(x²−1)(x−4)=(x−1)(x+1)(x−4). The zeros are −1, 1 and 4. The greatest is 4."},
+{d:"Advanced Math",l:"Medium",q:"For x ≠ 3, which expression is equivalent to (x² − 9)/(x − 3)?",a:["x−3","x+3","x²+3","x−9"],c:1,e:"Factor the numerator: x²−9=(x−3)(x+3). Cancel x−3, which is allowed because x≠3. The result is x+3."},
+{d:"Advanced Math",l:"Medium",q:"If f(x)=2^(x+1), what is f(3)?",a:["8","12","16","32"],c:2,e:"Substitute x=3: f(3)=2^(3+1)=2⁴=16."},
+{d:"Advanced Math",l:"Hard",q:"A quadratic equation has roots 4 and 6. Which equation has exactly these roots?",a:["x²−10x+24=0","x²+10x+24=0","x²−24x+10=0","x²−2x+24=0"],c:0,e:"A quadratic with roots 4 and 6 is (x−4)(x−6)=0. Expanding gives x²−10x+24=0."},
+{d:"Advanced Math",l:"Hard",q:"Solve √(x + 5) = x − 1.",a:["−1","1","3","4"],c:3,e:"The right side requires x≥1. Squaring gives x+5=(x−1)², so x²−3x−4=0. Factor: (x−4)(x+1)=0. Only x=4 satisfies x≥1 and the original equation."},
+{d:"Advanced Math",l:"Medium",q:"Solve (x + 2)/(x − 1) = 2, where x ≠ 1.",a:["2","3","4","5"],c:2,e:"Multiply by x−1: x+2=2x−2. Rearranging gives x=4, which is allowed because x≠1."},
+
+/* PROBLEM SOLVING & DATA ANALYSIS — 11 */
+{d:"Problem-Solving and Data Analysis",l:"Medium",q:"A population of 5,000 increases by 20% each year. Which expression represents the population after t years?",a:["5000(0.20)ᵗ","5000(1.20)ᵗ","5000(1.02)ᵗ","5000+20t"],c:1,e:"For exponential growth, multiply the initial value by (1 + growth rate)ᵗ. The growth factor is 1.20, so the expression is 5000(1.20)ᵗ."},
+{d:"Problem-Solving and Data Analysis",l:"Medium",q:"A value decreases from 800 to 680. What is the percent decrease?",a:["12%","15%","17%","20%"],c:1,e:"The decrease is 800−680=120. Percent decrease = 120/800 × 100 = 15%."},
+{d:"Problem-Solving and Data Analysis",l:"Hard",q:"A data set contains 5 values with a mean of 18. A value of 30 is added. What is the new mean?",a:["18","19","20","21"],c:2,e:"The original sum is 5×18=90. After adding 30, the sum is 120 and there are 6 values. The new mean is 120/6=20."},
+{d:"Problem-Solving and Data Analysis",l:"Easy",q:"A bag contains 5 red, 7 blue and 8 green balls. What is the probability of selecting a blue ball?",a:["1/5","7/20","2/5","7/15"],c:1,e:"There are 5+7+8=20 balls. Seven are blue, so the probability is 7/20."},
+{d:"Problem-Solving and Data Analysis",l:"Medium",q:"The variables x and y are directly proportional. If y=18 when x=6, what is y when x=10?",a:["24","27","30","36"],c:2,e:"Direct proportion means y=kx. Since 18=6k, k=3. When x=10, y=3×10=30."},
+{d:"Problem-Solving and Data Analysis",l:"Hard",q:"A 20% salt solution contains 10 liters. How many liters of water must be added to make the solution 10% salt?",a:["5","10","15","20"],c:1,e:"The original salt amount is 20% of 10 = 2 liters. For 2 liters to be 10% of the final mixture, the total volume must be 20 liters. Add 10 liters of water."},
+{d:"Problem-Solving and Data Analysis",l:"Medium",q:"Three workers complete a job in 8 hours. At the same rate, how long would 6 workers take?",a:["2 hours","3 hours","4 hours","6 hours"],c:2,e:"The total work is 3×8=24 worker-hours. With 6 workers, time=24/6=4 hours."},
+{d:"Problem-Solving and Data Analysis",l:"Medium",q:"What is the median of the numbers 4, 7, 9, 12, 18 and 20?",a:["9","10","10.5","12"],c:2,e:"There are six values, so the median is the mean of the third and fourth values: (9+12)/2=10.5."},
+{d:"Problem-Solving and Data Analysis",l:"Hard",q:"A bag contains 3 red and 2 blue balls. Two balls are selected without replacement. What is the probability that both are red?",a:["1/5","3/10","2/5","1/2"],c:1,e:"The probability of red first is 3/5. Then 2 red balls remain among 4 total, so the probability is 2/4. Multiply: (3/5)(2/4)=3/10."},
+{d:"Problem-Solving and Data Analysis",l:"Medium",q:"A price increases from $50 to $65. What is the percent increase?",a:["15%","20%","25%","30%"],c:3,e:"The increase is $15. Divide by the original price: 15/50 × 100 = 30%."},
+{d:"Problem-Solving and Data Analysis",l:"Hard",q:"A car travels 150 miles in 2.5 hours at a constant speed. At this speed, how far does it travel in 4 hours?",a:["200 miles","220 miles","240 miles","260 miles"],c:2,e:"Speed = 150/2.5 = 60 miles per hour. In 4 hours, distance = 60×4 = 240 miles."},
+
+/* GEOMETRY & TRIGONOMETRY — 11 */
+{d:"Geometry and Trigonometry",l:"Easy",q:"A circle has a radius of 6. What is its area?",a:["6π","12π","36π","72π"],c:2,e:"The area of a circle is πr². With r=6, area=π×36=36π."},
+{d:"Geometry and Trigonometry",l:"Medium",q:"A right triangle has side lengths 9, 12 and 15. What is the sine of the angle opposite the side of length 9?",a:["3/5","4/5","9/12","5/3"],c:0,e:"Sine = opposite side / hypotenuse = 9/15 = 3/5."},
+{d:"Geometry and Trigonometry",l:"Easy",q:"A triangle has a base of 18 and a height of 10. What is its area?",a:["80","90","100","180"],c:1,e:"Area = 1/2 × base × height = 1/2 × 18 × 10 = 90."},
+{d:"Geometry and Trigonometry",l:"Medium",q:"A 30°-60°-90° triangle has a shorter leg of 7. What is the hypotenuse?",a:["7√2","7√3","14","21"],c:2,e:"In a 30°-60°-90° triangle, the hypotenuse is twice the shorter leg. Therefore, it is 14."},
+{d:"Geometry and Trigonometry",l:"Medium",q:"A rectangle has a diagonal of 13 and a width of 5. What is its area?",a:["50","55","60","65"],c:2,e:"By the Pythagorean theorem, the length is √(13²−5²)=√144=12. Area=12×5=60."},
+{d:"Geometry and Trigonometry",l:"Medium",q:"A cylinder has a radius of 3 and a height of 5. What is its volume?",a:["15π","30π","45π","90π"],c:2,e:"Cylinder volume = πr²h = π×3²×5 = 45π."},
+{d:"Geometry and Trigonometry",l:"Hard",q:"Two similar triangles have corresponding side lengths in the ratio 3:5. If the smaller triangle has an area of 36, what is the area of the larger triangle?",a:["60","90","100","120"],c:2,e:"Areas of similar figures scale by the square of the side ratio. The area ratio is 9:25. Larger area = 36×25/9=100."},
+{d:"Geometry and Trigonometry",l:"Easy",q:"A circle has a circumference of 10π. What is its radius?",a:["2","5","10","20"],c:1,e:"Circumference = 2πr. So 10π=2πr, giving r=5."},
+{d:"Geometry and Trigonometry",l:"Hard",q:"A right triangle has legs of lengths x and x+7 and a hypotenuse of 13. What is x?",a:["4","5","6","7"],c:1,e:"Use x²+(x+7)²=13². Expand: 2x²+14x+49=169. Simplify: x²+7x−60=0. Factor: (x+12)(x−5)=0. Since length is positive, x=5."},
+{d:"Geometry and Trigonometry",l:"Medium",q:"A triangle has two interior angles measuring 45° and 65°. What is the third angle?",a:["60°","70°","80°","110°"],c:1,e:"The angles of a triangle add to 180°. The third angle is 180−45−65=70°."},
+{d:"Geometry and Trigonometry",l:"Medium",q:"A sector of a circle has a central angle of 90° and a radius of 4. What is its area?",a:["2π","4π","8π","16π"],c:1,e:"The sector is one quarter of the circle. Full area=π×4²=16π. One quarter is 4π."}
 ];
 
-let pool = [...questions];
-let index = 0;
-let selected = null;
-let answered = {};
-let testPool = [];
-let testAnswers = {};
-let testIndex = 0;
-let timeLeft = 0;
-let timerInterval = null;
-let stats = {total:0,correct:0};
+let practiceList=[...questions],practiceIndex=0,practiceChoice=null,practiceDone={};
+let testList=[],testAnswers={},testIndex=0,timerHandle=null,timeLeft=0,testFinished=false;
+let stats=JSON.parse(localStorage.getItem("growSATstats")||'{"answered":0,"correct":0}');
 
-function showPage(page,btn){
- document.querySelectorAll("main section").forEach(s=>s.classList.add("hidden"));
- document.getElementById(page).classList.remove("hidden");
+function page(id,btn){
+ document.querySelectorAll("main section").forEach(s=>s.classList.remove("show"));
+ document.getElementById(id).classList.add("show");
  document.querySelectorAll("nav button").forEach(b=>b.classList.remove("active"));
- if(btn) btn.classList.add("active");
- if(page==="practice") renderQuestion();
+ if(btn)btn.classList.add("active");
+ if(id==="practice")renderPractice();
+ if(id==="results")renderStats();
 }
-
-function filterQuestions(){
- const d=document.getElementById("domain").value;
- const l=document.getElementById("difficulty").value;
- pool=questions.filter(q=>(d==="All"||q.domain===d)&&(l==="All"||q.level===l));
- index=0;
- answered={};
- renderQuestion();
+function openDomain(d){
+ document.getElementById("domainFilter").value=d;
+ document.getElementById("levelFilter").value="All";
+ filterPractice();
+ page("practice",document.querySelectorAll("nav button")[1]);
 }
-
-function renderQuestion(){
- if(!pool.length){
+function filterPractice(){
+ const d=document.getElementById("domainFilter").value;
+ const l=document.getElementById("levelFilter").value;
+ practiceList=questions.filter(q=>(d==="All"||q.d===d)&&(l==="All"||q.l===l));
+ practiceIndex=0;practiceChoice=null;practiceDone={};renderPractice();
+}
+function renderPractice(){
+ const q=practiceList[practiceIndex];
+ if(!q){
   document.getElementById("question").textContent="No questions found.";
   document.getElementById("options").innerHTML="";
   return;
  }
- const q=pool[index];
- selected=answered[index]===undefined?null:answered[index].choice;
- document.getElementById("counter").textContent=`Question ${index+1} of ${pool.length}`;
- document.getElementById("bar").style.width=((index+1)/pool.length*100)+"%";
- document.getElementById("topic").textContent=q.domain+" • "+q.level;
+ document.getElementById("practiceCount").textContent=`Question ${practiceIndex+1} of ${practiceList.length}`;
+ document.getElementById("practiceTopic").textContent=q.d+" · "+q.l;
+ document.getElementById("practiceBar").style.width=((practiceIndex+1)/practiceList.length*100)+"%";
  document.getElementById("question").textContent=q.q;
- document.getElementById("feedback").classList.add("hidden");
  document.getElementById("options").innerHTML="";
+ practiceChoice=practiceDone[practiceIndex]?.choice??null;
  q.a.forEach((a,i)=>{
   const b=document.createElement("button");
-  b.className="option"+(selected===i?" selected":"");
+  b.className="option"+(practiceChoice===i?" selected":"");
   b.textContent=String.fromCharCode(65+i)+". "+a;
-  b.onclick=()=>choose(i);
+  b.onclick=()=>{if(practiceDone[practiceIndex])return;practiceChoice=i;renderPractice();};
   document.getElementById("options").appendChild(b);
  });
- if(answered[index]) showFeedback();
+ const fb=document.getElementById("explanation");
+ fb.className="hidden";
+ if(practiceDone[practiceIndex])showPracticeExplanation();
 }
-
-function choose(i){
- if(answered[index])return;
- selected=i;
- renderQuestion();
+function checkPractice(){
+ if(practiceChoice===null){alert("Please choose an answer first.");return;}
+ if(practiceDone[practiceIndex])return;
+ const q=practiceList[practiceIndex],correct=practiceChoice===q.c;
+ practiceDone[practiceIndex]={choice:practiceChoice,correct};
+ stats.answered++;if(correct)stats.correct++;
+ localStorage.setItem("growSATstats",JSON.stringify(stats));
+ showPracticeExplanation();
 }
-
-function checkAnswer(){
- if(selected===null){alert("Please select an answer first.");return;}
- if(answered[index])return;
- const q=pool[index];
- const ok=selected===q.c;
- answered[index]={choice:selected,correct:ok};
- stats.total++;
- if(ok)stats.correct++;
- updateStats();
- showFeedback();
-}
-
-function showFeedback(){
- const q=pool[index],record=answered[index];
- if(!record)return;
- const el=document.getElementById("feedback");
- el.classList.remove("hidden");
- el.style.background=record.correct?"#123c35":"#48232c";
- el.innerHTML=(record.correct?"Correct! ✓":"Not quite. The correct answer is "+String.fromCharCode(65+q.c)+".")+
- "<br>"+q.e;
- document.querySelectorAll("#options button").forEach((b,i)=>{
+function showPracticeExplanation(){
+ const q=practiceList[practiceIndex],r=practiceDone[practiceIndex];
+ const fb=document.getElementById("explanation");
+ fb.className="feedback "+(r.correct?"good":"bad");
+ fb.innerHTML=`<h3>${r.correct?"Correct answer! ✓":"Incorrect answer"}</h3>
+ <b>Correct option: ${String.fromCharCode(65+q.c)}. ${q.a[q.c]}</b>
+ <p><b>Analysis:</b> ${q.e}</p>`;
+ document.querySelectorAll("#options .option").forEach((b,i)=>{
   if(i===q.c)b.classList.add("correct");
-  else if(i===record.choice)b.classList.add("wrong");
+  else if(i===r.choice)b.classList.add("wrong");
  });
 }
-
-function nextQuestion(){
- if(index<pool.length-1){index++;renderQuestion();}
- else alert("You have reached the end of this practice set!");
+function nextPractice(){
+ if(practiceIndex<practiceList.length-1){practiceIndex++;practiceChoice=null;renderPractice();}
+ else alert("You have completed this practice set!");
 }
-
-function updateStats(){
- document.getElementById("total").textContent=stats.total;
- document.getElementById("correct").textContent=stats.correct;
- document.getElementById("accuracy").textContent=
- stats.total?Math.round(stats.correct/stats.total*100)+"%":"0%";
+function renderStats(){
+ document.getElementById("statAnswered").textContent=stats.answered;
+ document.getElementById("statCorrect").textContent=stats.correct;
+ document.getElementById("statAccuracy").textContent=stats.answered?Math.round(stats.correct/stats.answered*100)+"%":"0%";
+ document.getElementById("homeAccuracy").textContent=stats.answered?Math.round(stats.correct/stats.answered*100)+"%":"0%";
 }
-
+function resetProgress(){
+ if(confirm("Reset all saved practice statistics?")){
+  stats={answered:0,correct:0};
+  localStorage.setItem("growSATstats",JSON.stringify(stats));
+  renderStats();
+ }
+}
 function startTest(type,btn){
- clearInterval(timerInterval);
- testPool=type==="mini"?questions.slice(0,10):[...questions];
- testAnswers={};
- testIndex=0;
- timeLeft=type==="mini"?15*60:35*60;
- document.getElementById("testTitle").textContent=type==="mini"?"Mini Test":"Mock Test";
- document.getElementById("testResult").classList.add("hidden");
- showPage("test",btn);
+ clearInterval(timerHandle);
+ testList=type==="mini"?questions.slice().sort(()=>Math.random()-.5).slice(0,11):[...questions];
+ testAnswers={};testIndex=0;testFinished=false;
+ timeLeft=type==="mini"?18*60:70*60;
+ document.getElementById("testTitle").textContent=type==="mini"?"MINI TEST · 11 QUESTIONS":"FULL MOCK TEST · 44 QUESTIONS";
+ document.getElementById("testResult").className="hidden";
+ page("test",btn);
  renderTest();
  updateTimer();
- timerInterval=setInterval(()=>{
-  timeLeft--;
-  updateTimer();
+ timerHandle=setInterval(()=>{
+  timeLeft--;updateTimer();
   if(timeLeft<=0)finishTest();
  },1000);
 }
-
 function updateTimer(){
- const m=Math.floor(timeLeft/60);
- const s=timeLeft%60;
- document.getElementById("timer").textContent=
- String(m).padStart(2,"0")+":"+String(s).padStart(2,"0");
+ const m=Math.floor(timeLeft/60),s=timeLeft%60;
+ document.getElementById("timer").textContent=String(m).padStart(2,"0")+":"+String(s).padStart(2,"0");
+ if(timeLeft<=300)document.getElementById("timer").style.color="#ff7777";
+ else document.getElementById("timer").style.color="#8dbaff";
 }
-
 function renderTest(){
- const q=testPool[testIndex];
- document.getElementById("testCounter").textContent=
- `Question ${testIndex+1} of ${testPool.length}`;
- document.getElementById("testBar").style.width=
- ((testIndex+1)/testPool.length*100)+"%";
- document.getElementById("testTopic").textContent=q.domain+" • "+q.level;
+ const q=testList[testIndex];
+ document.getElementById("testCount").textContent=`Question ${testIndex+1} of ${testList.length}`;
+ document.getElementById("testDomain").textContent=q.d+" · "+q.l;
+ document.getElementById("testBar").style.width=((testIndex+1)/testList.length*100)+"%";
  document.getElementById("testQuestion").textContent=q.q;
- document.getElementById("testOptions").innerHTML="";
+ const opts=document.getElementById("testOptions");opts.innerHTML="";
  q.a.forEach((a,i)=>{
   const b=document.createElement("button");
   b.className="option"+(testAnswers[testIndex]===i?" selected":"");
   b.textContent=String.fromCharCode(65+i)+". "+a;
-  b.onclick=()=>{
-   testAnswers[testIndex]=i;
-   renderTest();
-  };
-  document.getElementById("testOptions").appendChild(b);
+  b.onclick=()=>{testAnswers[testIndex]=i;renderTest();};
+  opts.appendChild(b);
+ });
+ const nav=document.getElementById("questionNav");nav.innerHTML="";
+ testList.forEach((_,i)=>{
+  const b=document.createElement("button");
+  b.textContent=i+1;
+  if(testAnswers[i]!==undefined)b.className="active";
+  b.onclick=()=>{testIndex=i;renderTest();};
+  nav.appendChild(b);
  });
 }
-
-function testNext(){
- if(testIndex<testPool.length-1){testIndex++;renderTest();}
- else finishTest();
+function moveTest(step){
+ if(testFinished)return;
+ testIndex=Math.max(0,Math.min(testList.length-1,testIndex+step));
+ renderTest();
 }
-
 function finishTest(){
- if(!testPool.length)return;
- clearInterval(timerInterval);
+ if(testFinished)return;
+ testFinished=true;clearInterval(timerHandle);
  let score=0;
- testPool.forEach((q,i)=>{if(testAnswers[i]===q.c)score++;});
+ testList.forEach((q,i)=>{if(testAnswers[i]===q.c)score++;});
+ const percent=Math.round(score/testList.length*100);
  const result=document.getElementById("testResult");
- result.classList.remove("hidden");
+ result.className="feedback";
  result.innerHTML=`<h2>Test completed!</h2>
- <h1>${score} / ${testPool.length}</h1>
- <p>Accuracy: ${Math.round(score/testPool.length*100)}%</p>
- <p>You answered ${Object.keys(testAnswers).length} questions.</p>
- <button onclick="startTest('mini',document.querySelectorAll('nav button')[2])">Try again</button>`;
- document.getElementById("testQuestion").textContent="Your results are ready.";
+ <div class="result-number">${score} / ${testList.length}</div>
+ <p>Accuracy: <b>${percent}%</b></p>
+ <p>Answered: ${Object.keys(testAnswers).length} of ${testList.length}</p>
+ <h3>Answer review</h3>
+ ${testList.map((q,i)=>`<div style="border-top:1px solid #344967;padding:12px 0">
+ <b>Question ${i+1}: ${testAnswers[i]===q.c?"Correct ✓":"Incorrect / unanswered"}</b>
+ <p>${q.q}</p>
+ <p><b>Correct answer:</b> ${String.fromCharCode(65+q.c)}. ${q.a[q.c]}</p>
+ <p><b>Analysis:</b> ${q.e}</p>
+ </div>`).join("")}`;
+ document.getElementById("testQuestion").textContent="Your test is complete.";
  document.getElementById("testOptions").innerHTML="";
- document.getElementById("testCounter").textContent="Finished";
+ document.getElementById("questionNav").innerHTML="";
+ document.getElementById("testCount").textContent="Results";
 }
-renderQuestion();
+renderStats();
+renderPractice();
 </script>
 </body>
 </html>
