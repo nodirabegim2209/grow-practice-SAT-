@@ -82,7 +82,10 @@ const questions=[
 {topic:"Problem-Solving & Data Analysis",q:"A bag contains 4 red, 6 blue and 10 green marbles. What is the probability of selecting a red marble?",a:["1/5","1/4","2/5","1/2"],c:0,e:"There are 4 + 6 + 10 = 20 marbles. The probability of red is 4/20 = 1/5."},
 {topic:"Geometry & Trigonometry",q:"A triangle has a base of 15 and an area of 60. What is its height?",a:["6","8","10","12"],c:1,e:"Use A = ½bh. Substitute: 60 = ½ × 15 × h. Then 60 = 7.5h, so h = 8."},
 {topic:"Geometry & Trigonometry",q:"A right triangle has a hypotenuse of 25 and one leg of 20. What is the other leg?",a:["5","10","15","20"],c:2,e:"Use the Pythagorean theorem: a² + b² = c². The missing leg squared is 25² − 20² = 625 − 400 = 225. Its length is 15."}
-];
+ {topic:"Algebra",q:"If 5x - 10 = 20, what is x?",a:["4","5","6","8"],c:2,e:"Add 10 to both sides: 5x = 30. Divide by 5: x = 6."},
+{topic:"Advanced Math",q:"What is the value of (x + 3)²?",a:["x² + 9","x² + 6x + 9","x² + 3x + 9","x² - 6x + 9"],c:1,e:"Use (a+b)² = a² + 2ab + b²."},
+{topic:"Problem-Solving & Data Analysis",q:"What is 30% of 200?",a:["30","40","60","80"],c:2,e:"200 × 0.30 = 60."},
+{topic:"Geometry & Trigonometry",q:"What is the area of a rectangle with length 8 and width 5?",a:["13","26","40","45"],c:2,e:"Area = length × width = 8 × 5 = 40.];
 let index=0,answers={},quizType="",quizIndex=0,quizAnswers=[];
 function showTab(id){document.querySelectorAll("section[id]").forEach(s=>s.classList.add("hidden"));document.getElementById(id).classList.remove("hidden");document.querySelectorAll(".tab").forEach(b=>b.classList.toggle("active",b.dataset.tab===id));if(id==="practice")renderQ();if(id==="explain")renderExplanations();}
 function setTopic(t){index=questions.findIndex(q=>q.topic===t);if(index<0)index=0;renderQ();}
