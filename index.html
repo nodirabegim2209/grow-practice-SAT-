@@ -794,17 +794,47 @@ body {
       </div>
     </div>
 
-    <div class="panel">
-      <h3>Your learning progress</h3>
-      <p class="muted">Overall accuracy</p>
-      <div style="font-size:32px;font-weight:800" id="overviewAccuracy">0%</div>
-      <div class="progress-line">
-        <div class="progress-fill" id="overviewProgress"></div>
+   
+<div class="panel">
+  <h3>Your learning progress</h3>
+  <p class="muted">Overall accuracy</p>
+
+  <div style="display:flex;justify-content:center;padding:20px 0">
+    <div id="overviewCircle"
+      style="width:150px;height:150px;border-radius:50%;
+      background:conic-gradient(#D51E4B 0%,#35101D 0%);
+      display:flex;align-items:center;justify-content:center;
+      position:relative">
+
+      <div style="width:120px;height:120px;border-radius:50%;
+        background:#13090D;display:flex;flex-direction:column;
+        align-items:center;justify-content:center">
+
+        <div id="overviewCircleText"
+          style="font-size:30px;font-weight:800;color:white">
+          0%
+        </div>
+
+        <small style="color:#B69DA5">Accuracy</small>
       </div>
-      <p class="muted" style="margin-top:25px">Your progress is saved in this browser.</p>
-      <button class="secondary-btn" onclick="showPage('progress')">View my progress →</button>
     </div>
   </div>
+
+  <div id="overviewAccuracy" style="display:none">0%</div>
+  <div class="progress-line">
+    <div class="progress-fill" id="overviewProgress"></div>
+  </div>
+
+  <p class="muted" style="margin-top:25px">
+    Your progress is saved in this browser.
+  </p>
+
+  <button class="secondary-btn"
+    onclick="showPage('progress')">
+    View my progress →
+  </button>
+</div>
+ </div>
 
   <div class="panel" style="margin-top:20px;background:linear-gradient(120deg,#172b4c,#17233b);border-color:#304768">
     <div style="font-size:32px">📐</div>
@@ -1071,6 +1101,7 @@ function showPage(id,btn){
   if(id==="leaderboard") renderLeaderboard();
 }
 
+
 function updateDashboard(){
   const total=stats.answered;
   const accuracy=total?Math.round(stats.correct/total*100):0;
@@ -1082,8 +1113,14 @@ function updateDashboard(){
   document.getElementById("streak").textContent=stats.correct;
   document.getElementById("bestScore").textContent=
     stats.history.length?best+"%":"—";
+
   document.getElementById("overviewAccuracy").textContent=accuracy+"%";
   document.getElementById("overviewProgress").style.width=accuracy+"%";
+
+  // Circular progress
+  document.getElementById("overviewCircleText").textContent=accuracy+"%";
+  document.getElementById("overviewCircle").style.background=
+    `conic-gradient(#D51E4B ${accuracy}%, #35101D ${accuracy}%)`;
 }
 
 function renderProgress(){
