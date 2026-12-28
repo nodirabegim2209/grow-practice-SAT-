@@ -455,6 +455,252 @@ button{cursor:pointer;font:inherit}
   .profile{font-size:11px}
   .question-card{padding:17px}
 }
+
+/* ==================================
+   GROW PRACTICE SAT
+   BLACK & BURGUNDY THEME
+================================== */
+
+:root {
+  --bg: #080607;
+  --panel: #13090D;
+  --panel2: #1D0B12;
+  --line: #42101F;
+  --text: #F5F1F2;
+  --muted: #B69DA5;
+  --blue: #D51E4B;
+  --cyan: #E52B56;
+  --green: #C52A50;
+  --red: #8F1636;
+  --gold: #D98A9D;
+}
+
+body {
+  background: #080607;
+  color: #F5F1F2;
+}
+
+.sidebar {
+  background: #10070A;
+  border-right: 1px solid #45101F;
+  box-shadow: 8px 0 30px #00000055;
+}
+
+.logo span {
+  color: #E32650;
+}
+
+.nav-title {
+  color: #A65A70;
+}
+
+.nav-btn {
+  color: #C8AEB6;
+  border-radius: 8px;
+  transition: .25s;
+}
+
+.nav-btn:hover,
+.nav-btn.active {
+  background: linear-gradient(90deg, #681027, #310B17);
+  color: white;
+}
+
+.nav-btn.active {
+  border-left: 3px solid #F02B59;
+}
+
+.main {
+  background: #080607;
+}
+
+.topbar {
+  padding-bottom: 20px;
+  border-bottom: 1px solid #35101B;
+}
+
+.topbar h2 {
+  color: #FFFFFF;
+}
+
+.topbar p {
+  color: #B69DA5;
+}
+
+.profile {
+  background: #1B0A11;
+  border: 1px solid #67142C;
+  color: #F5DDE4;
+}
+
+.hero {
+  background:
+    radial-gradient(circle at 90% 10%, #9C1538 0%, transparent 35%),
+    linear-gradient(120deg, #260A14, #10070A 70%);
+  border: 1px solid #78152F;
+  box-shadow: 0 10px 35px #00000055;
+}
+
+.hero small {
+  color: #FF5378;
+}
+
+.hero h1 {
+  color: #FFFFFF;
+}
+
+.hero p {
+  color: #D2B8C1;
+}
+
+.primary-btn {
+  background: linear-gradient(135deg, #E52B56, #951332);
+  color: white;
+  border: 1px solid #F04468;
+  box-shadow: 0 5px 18px #D51E4B33;
+}
+
+.primary-btn:hover {
+  background: #F02B59;
+}
+
+.secondary-btn {
+  background: #310D19;
+  border: 1px solid #78152F;
+  color: white;
+}
+
+.stat-card,
+.panel,
+.test-card,
+.question-card,
+.result-box {
+  background: linear-gradient(145deg, #1B0A11, #10070A);
+  border: 1px solid #4B1022;
+  border-radius: 14px;
+  box-shadow: 0 8px 25px #00000035;
+}
+
+.stat-card:hover,
+.lesson-card:hover {
+  border-color: #D51E4B;
+  transform: translateY(-3px);
+  transition: .25s;
+}
+
+.stat-card .number {
+  color: #FFFFFF;
+}
+
+.stat-card .label,
+.muted {
+  color: #B69DA5;
+}
+
+.panel h3 {
+  color: #FFFFFF;
+}
+
+.domain-item {
+  background: #210C14;
+  border: 1px solid #42101F;
+}
+
+.domain-item strong {
+  color: #FFFFFF;
+}
+
+.domain-item button {
+  background: #76142F;
+  color: white;
+}
+
+.domain-item button:hover {
+  background: #B71940;
+}
+
+.progress-line,
+.bank-progress {
+  background: #35101D;
+}
+
+.progress-fill,
+.bank-progress-fill {
+  background: linear-gradient(90deg, #8E1534, #F02B59);
+}
+
+.answer-option {
+  background: #1D0B12;
+  border-color: #4B1022;
+}
+
+.answer-option:hover {
+  border-color: #E52B56;
+  background: #310D19;
+}
+
+.answer-option.correct {
+  background: #3B1020;
+  border-color: #E52B56;
+}
+
+.answer-option.wrong {
+  background: #260A12;
+  border-color: #8F1636;
+}
+
+.explanation {
+  background: #260C16;
+  border-color: #78152F;
+  color: #F2D9E0;
+}
+
+.result-score {
+  color: #F04468;
+}
+
+.timer {
+  color: #F04468;
+}
+
+.lesson-card {
+  background: linear-gradient(145deg, #260C16, #12080D);
+  border: 1px solid #4B1022;
+}
+
+.formula {
+  background: #10070A;
+  border-color: #78152F;
+  color: #F04468;
+}
+
+.leader-row {
+  background: #210C14;
+}
+
+.leader-score,
+.rank {
+  color: #F04468;
+}
+
+.test-meta span {
+  background: #310D19;
+  color: #F2D9E0;
+}
+
+/* Mobile */
+@media(max-width:650px) {
+  .sidebar {
+    background: #10070A;
+  }
+
+  .nav-btn {
+    border: 1px solid #42101F;
+  }
+
+  .main {
+    background: #080607;
+  }
 </style>
 </head>
 
